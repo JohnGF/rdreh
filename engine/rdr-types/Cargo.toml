@@ -1,0 +1,9 @@
+[package]
+name = "rdr-types"
+version.workspace = true
+edition.workspace = true
+description = "Shared Laya contracts: JSON-RPC envelopes and the crate error taxonomy."
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

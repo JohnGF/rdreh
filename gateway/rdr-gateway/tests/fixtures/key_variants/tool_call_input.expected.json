@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "<tool_call> JSON using Anthropic-style 'input' key",
+  "calls": [
+    {"name": "read", "arguments": {"filePath": "src/config/mod.rs"}}
+  ]
+}

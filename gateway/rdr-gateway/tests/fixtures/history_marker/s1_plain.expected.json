@@ -1,0 +1,9 @@
+{
+  "scenario": "S1",
+  "note": "Sanitized-history rendering produced by routing/mod.rs. Scanning history must yield nothing: the marker is an echo of a past call.",
+  "calls": [],
+  "content_must_not_contain": [
+    "tool_calls"
+  ],
+  "origin": "history"
+}

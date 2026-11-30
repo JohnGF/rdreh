@@ -1,0 +1,8 @@
+data: {"id":"gen-3","object":"chat.completion.chunk","created":1760000002,"model":"poolside/laguna-s-2.1:free","choices":[{"index":0,"delta":{"role":"assistant","content":"I need one decision from you."},"finish_reason":null}]}
+
+data: {"id":"gen-3","object":"chat.completion.chunk","created":1760000002,"model":"poolside/laguna-s-2.1:free","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_q2","type":"function","function":{"name":"question","arguments":"{\"questions\":[{\"question\":\"Deploy now?\",\"header\":\"Deploy\",\"options\":[{\"label\":\"Yes\",\"description\":\"Ship it\"},{\"label\":\"No\",\"description\":\"Wait\"}]}]}"}}]},"finish_reason":null}]}
+
+data: {"id":"gen-3","object":"chat.completion.chunk","created":1760000002,"model":"poolside/laguna-s-2.1:free","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

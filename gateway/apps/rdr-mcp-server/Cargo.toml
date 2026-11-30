@@ -1,0 +1,21 @@
+[package]
+name = "rdr-mcp-server"
+version.workspace = true
+edition.workspace = true
+description = "Laya MCP server: stdio or Streamable HTTP front end for the rdr-mcp multiplexer."
+
+[[bin]]
+name = "rdr-mcp-server"
+path = "src/main.rs"
+
+[dependencies]
+rdr-gateway = { path = "../../rdr-gateway" }
+rdr-mcp = { path = "../../../engine/rdr-mcp" }
+tokio = { version = "1.43", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+axum = "0.8"
+futures-util = "0.3"
+rand = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

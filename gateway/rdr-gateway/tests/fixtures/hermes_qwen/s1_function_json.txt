@@ -1,0 +1,1 @@
+<function=read>{"filePath": "/home/john/git/laya-toolkit/laya-gateway-rs/src/lib.rs"}</function>

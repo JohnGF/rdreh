@@ -1,0 +1,5 @@
+{
+  "scenario": "S7/S4",
+  "note": "Reasoning mentions <tool_call> but final answer is plain text; must stream normally with all content",
+  "calls": []
+}

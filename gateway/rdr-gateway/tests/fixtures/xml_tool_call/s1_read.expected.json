@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Hermes-style <tool_call> wrapping a JSON object",
+  "calls": [
+    {"name": "read", "arguments": {"filePath": "/home/john/git/laya-toolkit/README.md"}}
+  ]
+}

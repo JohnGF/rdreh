@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-03",
+  "kind": "backend_error",
+  "backend": "OpenRouter xingchen-agi/xing4.0-29b-a4b:free",
+  "status": 429,
+  "expect": "retryable-rate-limit",
+  "summary": "Upstream shared-pool rate limit relayed by OpenRouter; must stay retryable, not upstream-auth.",
+  "body": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"xingchen-agi/xing4.0-29b-a4b:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Phala\",\"is_byok\":false,\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\"}}}"
+}

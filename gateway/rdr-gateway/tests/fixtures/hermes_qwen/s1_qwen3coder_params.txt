@@ -1,0 +1,10 @@
+<tool_call>
+<function=bash>
+<parameter=command>
+cargo test --lib
+</parameter>
+<parameter=description>
+Run library unit tests
+</parameter>
+</function>
+</tool_call>

@@ -1,1 +1,6 @@
 /target
+/core/target
+
+# Runtime inference assets (not in git; ~2GB)
+engine/rdr-inference/lib/
+engine/rdr-inference/model_assets/

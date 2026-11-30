@@ -1,0 +1,30 @@
+#!/bin/sh
+# Compatibility alias.
+#
+# The Rust HTTP surface for the routing policy now builds as `rdr-serve`
+# (apps/rdr-serve). This shim keeps older unit files, MCP client configs and
+# muscle memory working: it execs the renamed binary and forwards all flags.
+#
+# Prefer `rdr-serve` in new configuration. Remove this file once nothing
+# references `rdr-serve-rs`.
+set -eu
+
+# Resolve through the ~/.local/bin symlink install.sh creates.
+self=$(readlink -f -- "$0" 2>/dev/null || printf '%s' "$0")
+root=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
+
+for candidate in \
+    "$root/target/release/rdr-serve" \
+    "$root/target/debug/rdr-serve"
+do
+    if [ -x "$candidate" ]; then
+        exec "$candidate" "$@"
+    fi
+done
+
+if command -v rdr-serve >/dev/null 2>&1; then
+    exec rdr-serve "$@"
+fi
+
+echo "rdr-serve-rs: rdr-serve not found; build it with 'cargo build --release -p rdr-serve'" >&2
+exit 127

@@ -1,0 +1,9 @@
+{
+  "scenario": "S4",
+  "note": "Reasoning deltas, then visible text, then <tool_call> split across chunks; upstream finish_reason is stop",
+  "pre_text": "Let me check the manifest.",
+  "content_must_not_contain": ["I should read Cargo.toml first."],
+  "calls": [
+    {"name": "read", "arguments": {"filePath": "Cargo.toml"}}
+  ]
+}

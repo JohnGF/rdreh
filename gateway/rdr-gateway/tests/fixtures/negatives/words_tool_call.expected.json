@@ -1,0 +1,5 @@
+{
+  "scenario": "S7",
+  "note": "Prose containing tool_call, <tool_call>, 'Tool Call:' and 'Executed tool' trigger words; must stay text and arrive complete",
+  "calls": []
+}

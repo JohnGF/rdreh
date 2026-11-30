@@ -1,0 +1,3 @@
+<tool_call>
+{"name": "edit", "arguments": {"name": "edit", "arguments": {"path": "app/views.py", "oldString": "return None", "newString": "return []"}}}
+</tool_call>

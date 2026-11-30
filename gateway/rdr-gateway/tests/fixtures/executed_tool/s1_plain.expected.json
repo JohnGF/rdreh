@@ -1,0 +1,8 @@
+{
+  "scenario": "S1",
+  "note": "Model imitates the flattened history marker 'Executed tool X with arguments: {...}'",
+  "pre_text": "Searching for the config loader.",
+  "calls": [
+    {"name": "glob", "arguments": {"pattern": "**/config/*.rs", "path": "/home/john/git/laya-toolkit/laya-gateway-rs/src"}}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "scenario": "S3",
+  "note": "OpenCode question tool emitted as a bare fenced json block",
+  "calls": [
+    {"name": "question", "arguments": {"questions": [{"question": "Should I overwrite the existing config?", "header": "Overwrite", "options": [{"label": "Yes", "description": "Replace laya.toml"}, {"label": "No", "description": "Keep current file"}]}]}}
+  ]
+}

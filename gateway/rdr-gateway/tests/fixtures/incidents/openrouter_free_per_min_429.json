@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-03",
+  "kind": "backend_error",
+  "backend": "OpenRouter nvidia/nemotron-3.5-super-vl:free",
+  "status": 429,
+  "expect": "retryable-rate-limit",
+  "summary": "OpenRouter's free-models-per-minute cap, tripped quickly with 4 concurrent agents.",
+  "body": "{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-min. \",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"20\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1793713140000\"},\"limit_source\":\"openrouter_free_tier_per_minute\",\"remedy_hint\":\"Slow down requests to free models, or retry after the per-minute window resets.\",\"provider_name\":null}}}"
+}

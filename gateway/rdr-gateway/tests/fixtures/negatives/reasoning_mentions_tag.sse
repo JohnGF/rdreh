@@ -1,0 +1,12 @@
+data: {"id":"gen-4","object":"chat.completion.chunk","created":1760000003,"model":"nvidia/nemotron-3-super-120b-a12b:free","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"I could emit a <tool_call> block here, "},"finish_reason":null}]}
+
+data: {"id":"gen-4","object":"chat.completion.chunk","created":1760000003,"model":"nvidia/nemotron-3-super-120b-a12b:free","choices":[{"index":0,"delta":{"content":"","reasoning":"but the user only asked a question, so answer directly."},"finish_reason":null}]}
+
+data: {"id":"gen-4","object":"chat.completion.chunk","created":1760000003,"model":"nvidia/nemotron-3-super-120b-a12b:free","choices":[{"index":0,"delta":{"content":"Laya listens on port 4000 "},"finish_reason":null}]}
+
+data: {"id":"gen-4","object":"chat.completion.chunk","created":1760000003,"model":"nvidia/nemotron-3-super-120b-a12b:free","choices":[{"index":0,"delta":{"content":"by default."},"finish_reason":null}]}
+
+data: {"id":"gen-4","object":"chat.completion.chunk","created":1760000003,"model":"nvidia/nemotron-3-super-120b-a12b:free","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

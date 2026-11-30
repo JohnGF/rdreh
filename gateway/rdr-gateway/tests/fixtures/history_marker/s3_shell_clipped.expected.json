@@ -1,0 +1,9 @@
+{
+  "scenario": "S3",
+  "note": "The ping-chain shape: a shell marker clipped mid-JSON at a &&. Must never survive as a call or as leaked content.",
+  "calls": [],
+  "content_must_not_contain": [
+    "tool_calls"
+  ],
+  "origin": "history"
+}

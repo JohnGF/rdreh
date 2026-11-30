@@ -1,0 +1,3 @@
+<tool_call>
+{"name": "bash", "arguments": {"command": "ls src/routing", "description": "List routing modules",},}
+</tool_call>

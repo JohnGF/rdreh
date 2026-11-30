@@ -1,0 +1,16 @@
+[package]
+name = "rdr-routerbench"
+version.workspace = true
+edition.workspace = true
+description = "Black-box failure tests for an OpenAI-compatible router, run against a mock upstream."
+
+[[bin]]
+name = "rdr-routerbench"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream"] }
+serde_json = "1.0"
+tokio = { version = "1.43", features = ["full"] }

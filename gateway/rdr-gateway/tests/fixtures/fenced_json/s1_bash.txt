@@ -1,0 +1,4 @@
+I'll list the files in the repository root.
+```json
+{"name": "bash", "arguments": {"command": "ls -la", "description": "List files in repo root"}}
+```

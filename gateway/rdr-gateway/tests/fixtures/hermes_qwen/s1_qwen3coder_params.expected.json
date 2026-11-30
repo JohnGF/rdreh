@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Qwen3-Coder XML: <tool_call><function=name><parameter=key>value</parameter></function></tool_call>",
+  "calls": [
+    {"name": "bash", "arguments": {"command": "cargo test --lib", "description": "Run library unit tests"}}
+  ]
+}

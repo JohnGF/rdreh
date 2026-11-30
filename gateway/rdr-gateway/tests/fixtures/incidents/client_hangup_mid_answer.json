@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-03",
+  "kind": "stream",
+  "backend": "any",
+  "expect": "aborted",
+  "summary": "Client hangs up mid-answer: still an abort, and the partial answer must not be cached.",
+  "hold_open": true,
+  "chunks": [
+    "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Let me start by\"}}]}\n\n"
+  ]
+}

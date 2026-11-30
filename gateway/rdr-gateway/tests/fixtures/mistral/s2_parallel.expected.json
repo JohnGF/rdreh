@@ -1,0 +1,8 @@
+{
+  "scenario": "S2",
+  "note": "Mistral [TOOL_CALLS] with two parallel calls in the array",
+  "calls": [
+    {"name": "grep", "arguments": {"pattern": "ManagedStream", "include": "*.rs"}},
+    {"name": "glob", "arguments": {"pattern": "tests/*.rs"}}
+  ]
+}

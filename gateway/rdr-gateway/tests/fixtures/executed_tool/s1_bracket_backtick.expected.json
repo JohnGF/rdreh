@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Bracketed + backticked variant of the Executed tool marker",
+  "calls": [
+    {"name": "grep", "arguments": {"pattern": "fn extract_pseudo_tool_call", "include": "*.rs"}}
+  ]
+}

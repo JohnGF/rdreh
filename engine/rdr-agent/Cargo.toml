@@ -1,0 +1,12 @@
+[package]
+name = "rdr-agent"
+version.workspace = true
+edition.workspace = true
+description = "Laya orchestration surfaces: prediction hooks, preset resolution, email cleaning and the rdr_* tool implementations."
+
+[dependencies]
+rdr-types = { path = "../rdr-types" }
+rdr-routing = { path = "../rdr-routing" }
+regex = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

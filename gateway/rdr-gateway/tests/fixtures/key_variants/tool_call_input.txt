@@ -1,0 +1,3 @@
+<tool_call>
+{"name": "read", "input": {"filePath": "src/config/mod.rs"}}
+</tool_call>

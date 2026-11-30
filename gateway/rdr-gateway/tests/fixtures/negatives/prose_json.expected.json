@@ -1,0 +1,5 @@
+{
+  "scenario": "S7",
+  "note": "Prose that embeds JSON objects (one even has name+arguments keys); must stay text, content preserved verbatim",
+  "calls": []
+}

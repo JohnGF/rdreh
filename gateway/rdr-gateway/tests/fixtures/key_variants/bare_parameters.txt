@@ -1,0 +1,1 @@
+{"name": "bash", "parameters": {"command": "git status --short", "description": "Show working tree status"}}

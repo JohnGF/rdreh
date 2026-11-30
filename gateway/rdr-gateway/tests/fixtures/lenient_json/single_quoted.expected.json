@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Python-dict style single-quoted JSON inside <tool_call>",
+  "calls": [
+    {"name": "bash", "arguments": {"command": "pwd", "description": "Print working directory"}}
+  ]
+}

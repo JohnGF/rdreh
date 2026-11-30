@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-03",
+  "kind": "backend_error",
+  "backend": "Groq GPT-OSS 120B (Free LPU)",
+  "status": 400,
+  "expect": "none",
+  "summary": "History carried reasoning_content from the previous model after a switch. A request-shape bug, not a backend fault: no cooldown.",
+  "body": "{\"error\":{\"message\":\"'messages.2' : for 'role:assistant' the following must be satisfied[('messages.2' : property 'reasoning_content' is unsupported)]\",\"type\":\"invalid_request_error\"}}"
+}

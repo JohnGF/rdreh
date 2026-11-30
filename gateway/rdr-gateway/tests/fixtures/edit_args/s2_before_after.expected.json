@@ -1,0 +1,20 @@
+{
+  "scenario": "S2",
+  "note": "edit arguments emitted as file/before/after (a common middle-tier model spelling) must be canonicalized to path/oldString/newString",
+  "declared": [
+    "edit",
+    "read",
+    "write",
+    "bash"
+  ],
+  "calls": [
+    {
+      "name": "edit",
+      "arguments": {
+        "path": "lib/parser.rs",
+        "oldString": "let x = 1;",
+        "newString": "let x = 2;"
+      }
+    }
+  ]
+}

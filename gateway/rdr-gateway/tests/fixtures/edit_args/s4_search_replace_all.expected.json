@@ -1,0 +1,21 @@
+{
+  "scenario": "S4",
+  "note": "search/replace spellings plus a stringified replaceAll flag must become path/oldString/newString/replaceAll:true",
+  "declared": [
+    "edit",
+    "read",
+    "write",
+    "bash"
+  ],
+  "calls": [
+    {
+      "name": "edit",
+      "arguments": {
+        "path": "build/config.mk",
+        "oldString": "ENABLE_TLS=0",
+        "newString": "ENABLE_TLS=1",
+        "replaceAll": true
+      }
+    }
+  ]
+}

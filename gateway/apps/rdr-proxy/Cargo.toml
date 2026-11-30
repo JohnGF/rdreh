@@ -1,0 +1,23 @@
+[package]
+name = "rdr-proxy"
+version.workspace = true
+edition.workspace = true
+description = "Laya unified OpenAI/Anthropic proxy and dynamic four-tier gatekeeper."
+
+[[bin]]
+name = "rdr-proxy"
+path = "src/main.rs"
+
+[dependencies]
+rdr-gateway = { path = "../../rdr-gateway" }
+axum = { version = "0.8", features = ["macros"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.43", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[features]
+bench-upstream = ["rdr-gateway/bench-upstream"]

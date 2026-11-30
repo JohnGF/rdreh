@@ -1,0 +1,1 @@
+The parser looks for the word tool_call and for tags such as <tool_call> in the stream. Each Tool Call: a request (name plus arguments) is logged, and the summary line reads "Executed tool count: 3". None of this text is an actual call.

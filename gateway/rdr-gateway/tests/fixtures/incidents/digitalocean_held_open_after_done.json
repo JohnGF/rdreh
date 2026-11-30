@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-03",
+  "kind": "stream",
+  "backend": "DigitalOcean Gradient AI",
+  "expect": "completed",
+  "summary": "inference-router sends [DONE] then keeps the connection open; opencode hangs up first. 104 turns were logged as aborted and skipped the response cache.",
+  "hold_open": true,
+  "chunks": [
+    "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"Done.\"}}]}\n\n",
+    "data: {\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":63255,\"completion_tokens\":2,\"prompt_tokens_details\":{\"cached_tokens\":63104}}}\n\n",
+    "data: [DONE]\n\n"
+  ]
+}

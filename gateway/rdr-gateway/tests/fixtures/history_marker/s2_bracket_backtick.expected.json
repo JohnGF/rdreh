@@ -1,0 +1,9 @@
+{
+  "scenario": "S2",
+  "note": "Bracketed + backticked history marker. Inert when scanned from history.",
+  "calls": [],
+  "content_must_not_contain": [
+    "tool_calls"
+  ],
+  "origin": "history"
+}

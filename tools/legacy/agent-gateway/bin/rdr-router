@@ -1,0 +1,537 @@
+#!/usr/bin/env python3
+"""
+Laya Agent Gateway: Zero-token System 1 task router and model tier classifier.
+Queries local warm laya.serve daemon (http://127.0.0.1:8791) via HTTP.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.request
+import urllib.error
+
+SERVER_URL = os.environ.get("LAYA_SERVER_URL", "http://127.0.0.1:8791/v1/systemone")
+HEALTH_URL = os.environ.get("LAYA_HEALTH_URL", "http://127.0.0.1:8791/health")
+
+QUESTIONS_FAST_ROUTE = {
+    "model_tier": {
+        "type": "choice",
+        "instructions": "Classify task difficulty to select model tier",
+        "criteria": {
+            "flash_lite": "trivial, simple question, short answer, typo, basic fact",
+            "flash": "intermediate, standard coding or feature development",
+            "pro": "hard, complex, multi-step problem, deep architecture"
+        }
+    },
+    "interaction": {
+        "type": "choice",
+        "instructions": "Classify if this is a standalone informational question or an engineering task requiring repository changes",
+        "criteria": {
+            "qa": "standalone factual question, trivia, concept explanation, definition, general query",
+            "task": "code modification, debugging defect, running shell commands, refactoring files, git operations"
+        }
+    }
+}
+
+QUESTIONS_CORE = {
+    **QUESTIONS_FAST_ROUTE,
+    "complexity": {
+        "type": "score",
+        "instructions": "Estimate task complexity.",
+        "criteria": ["trivial", "normal", "complex", "very_complex"]
+    },
+    "risk": {
+        "type": "choice",
+        "instructions": "Estimate execution risk, advisory only.",
+        "criteria": {
+            "low": "ordinary reversible work, read-only, doc change, typo",
+            "medium": "code modification, schema update, dependency change requiring review",
+            "high": "destructive operation, credential or secret handling, live production deployment"
+        }
+    },
+    "needs_tools": {
+        "type": "noul",
+        "instructions": "Will this task likely require tools or command execution?"
+    }
+}
+
+QUESTIONS_FULL = {
+    **QUESTIONS_CORE,
+    "task_type": {
+        "type": "choice",
+        "instructions": "Classify the primary software engineering task.",
+        "criteria": {
+            "simple": "tiny edit or formatting",
+            "coding": "implementation or refactor",
+            "debugging": "investigate a defect",
+            "architecture": "system design",
+            "frontend": "UI or interaction",
+            "backend": "API or database",
+            "devops": "build, deployment or infrastructure",
+            "security": "security or authentication",
+            "research": "investigation or comparison",
+            "documentation": "documentation",
+            "testing": "tests or quality assurance",
+            "data": "data analysis or pipelines",
+            "other": "none of these"
+        }
+    },
+    "needs_strong_reasoning": {
+        "type": "noul",
+        "instructions": "Would this task benefit from stronger multi-step reasoning?"
+    },
+    "security_sensitive": {
+        "type": "noul",
+        "instructions": "Does this task involve security, credentials, permissions, or destructive changes?"
+    }
+}
+
+QUESTION_MCP_PROFILE = {
+    "mcp_profile": {
+        "type": "choice",
+        "instructions": "Classify task to select optimal Model Context Protocol (MCP) toolset",
+        "criteria": {
+            "pcb": "KiCad schematic, PCB layout, circuit design, gerber, DRC, electronic footprints, capacitive sensing electrodes",
+            "rea": "reverse engineering, native binaries, Ghidra, Hopper, IDA, disassembling, decompiling, ASAR, Electron extraction",
+            "media": "LinkedIn post, social media publication, drafting status updates or tags",
+            "full": "needs all specialized tools, EDA plus binary analysis plus social",
+            "core": "standard coding, software development, general questions, bash scripts, git operations"
+        }
+    }
+}
+
+
+def mcp_heuristics(prompt: str) -> str | None:
+    import re
+    p = prompt.lower()
+    if any(k in p for k in ["all tools", "all mcps", "full profile", "full tools"]):
+        return "full"
+
+    pcb_terms = [
+        "kicad", "schematic", "pcb", "gerber", "footprint", "netlist", "drc",
+        "capacitive", "electrode", "soldermask", "silkscreen", "via", "trace",
+        "routing", "bom", "eda", "circuit"
+    ]
+    if any(re.search(rf"\b{term}\b", p) for term in pcb_terms):
+        return "pcb"
+
+    rea_terms = [
+        "reverse engineer", "reverse-engineer", "ghidra", "hopper", "ida pro",
+        "decompile", "decompiling", "disassemble", "disassembling", "binary",
+        "elf", "macho", "pe32", "asar", "electron bundle", "bytecode",
+        "firmware extract", "rea"
+    ]
+    if any(re.search(rf"\b{term}\b", p) for term in rea_terms) or ".asar" in p:
+        return "rea"
+
+    media_terms = [
+        "linkedin", "li-post", "li-tag", "social media post", "draft post"
+    ]
+    if any(re.search(rf"\b{term}\b", p) for term in media_terms):
+        return "media"
+
+    return None
+
+
+def route_mcp(prompt: str, timeout: float = 3.0) -> dict:
+    t0 = time.perf_counter()
+    heuristic = mcp_heuristics(prompt)
+    if heuristic:
+        return {
+            "status": "heuristic",
+            "profile": heuristic,
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000, 2),
+            "source": "pattern_match"
+        }
+
+    result = query_laya(prompt, QUESTION_MCP_PROFILE, timeout=timeout)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+    if result:
+        profile = result.get("answers", {}).get("mcp_profile", {}).get("choice", "core")
+        return {
+            "status": "ok",
+            "profile": profile,
+            "elapsed_ms": elapsed_ms,
+            "source": "laya_model"
+        }
+
+    return {
+        "status": "fallback",
+        "profile": "core",
+        "elapsed_ms": elapsed_ms,
+        "source": "default_core"
+    }
+
+
+QUESTION_ORCHESTRATION = {
+    "topology": {
+        "type": "choice",
+        "instructions": "Classify multi-agent orchestration pattern for this task",
+        "criteria": {
+            "focused_worker": "Standard pattern: thin orchestrator delegating single-file, feature, test, or isolated module to a focused worker with scoped context",
+            "map_reduce": "Worker fan-out: scanning, auditing, searching codebase-wide call sites, linting multiple directories in parallel",
+            "inherit_context": "Deep cross-module semantic coupling (race condition, distributed trace, protocol mismatch) or global architectural refactoring",
+            "direct": "Single-shot query, simple factual question, or trivial command without delegation"
+        }
+    },
+    "worker_tier": {
+        "type": "choice",
+        "instructions": "Recommended model tier for the worker agent",
+        "criteria": {
+            "flash_lite": "trivial inspection, regex scan, file search, simple lint check",
+            "flash": "routine implementation, unit test, standard refactor or bugfix",
+            "pro": "deep architecture, subtle concurrency bug, complex reasoning"
+        }
+    }
+}
+
+
+def orchestration_heuristics(prompt: str) -> dict:
+    import re
+    p = prompt.lower()
+
+    # Rule 3: When Spawning from Large Context Is Justified
+    # Condition A: Deep cross-module semantic coupling
+    coupling_terms = [
+        "race condition", "deadlock", "concurrency bug", "synchronization bug",
+        "distributed trace", "distributed tracing", "cross-layer protocol",
+        "cross-module coupling", "protocol mismatch", "emergent bug",
+        "subtle timing bug", "memory leak across", "inter-process communication"
+    ]
+    # Condition B: Global architectural refactoring
+    refactor_terms = [
+        "global refactor", "codebase-wide refactor", "architectural refactoring",
+        "migrate breaking change", "breaking changes across", "pipeline-wide refactor",
+        "hundreds of call sites", "whole codebase refactor", "system-wide refactor"
+    ]
+
+    for term in coupling_terms:
+        if re.search(rf"\b{term}\b", p):
+            return {
+                "topology": "inherit_context",
+                "worker_tier": "pro",
+                "workspace": "inherit",
+                "justification": f"Deep cross-module semantic coupling detected ('{term}'). Boundary contracts are suspect; full pipeline context justified.",
+                "context_scoping": "large_context_inherited",
+                "source": "heuristic_semantic_coupling"
+            }
+
+    for term in refactor_terms:
+        if re.search(rf"\b{term}\b", p):
+            return {
+                "topology": "inherit_context",
+                "worker_tier": "pro",
+                "workspace": "inherit",
+                "justification": f"Global architectural refactoring detected ('{term}'). Wide visibility needed to enforce stylistic consistency and migrate interdependent call sites.",
+                "context_scoping": "large_context_inherited",
+                "source": "heuristic_global_refactor"
+            }
+
+    # Rule 2: Worker Fan-Out -> Consolidator (Map-Reduce)
+    map_reduce_terms = [
+        "audit all", "scan all", "search across", "fan out", "fan-out",
+        "map-reduce", "map reduce", "inspect all directories", "inspect all",
+        "check every", "audit the codebase", "find all occurrences",
+        "call sites across", "survey all", "lint all"
+    ]
+    for term in map_reduce_terms:
+        if re.search(rf"\b{term}\b", p):
+            return {
+                "topology": "map_reduce",
+                "worker_tier": "flash_lite",
+                "workspace": "branch",
+                "justification": f"Large surface audit/exploration detected ('{term}'). Spawn parallel lightweight workers; distill reports into orchestrator.",
+                "context_scoping": "fan_out_distilled",
+                "source": "heuristic_map_reduce"
+            }
+
+    # Direct query (no orchestration)
+    qa_terms = [
+        "what is", "how do i", "explain", "who is", "why does", "tell me about",
+        "syntax for", "syshelp", "man page"
+    ]
+    if any(re.search(rf"\b{term}\b", p) for term in qa_terms) and len(p.split()) < 15:
+        return {
+            "topology": "direct",
+            "worker_tier": "flash_lite",
+            "workspace": "none",
+            "justification": "Direct informational query. No delegation or subagent needed.",
+            "context_scoping": "direct_answer",
+            "source": "heuristic_direct"
+        }
+
+    # Rule 1: Thin Orchestrator -> Focused Workers (The Standard Pattern - Default)
+    tier = "flash"
+    if any(k in p for k in ["typo", "doc", "rename", "comment", "format"]):
+        tier = "flash_lite"
+    elif any(k in p for k in ["complex", "architecture", "optimize algorithm", "redesign"]):
+        tier = "pro"
+
+    return {
+        "topology": "focused_worker",
+        "worker_tier": tier,
+        "workspace": "branch",
+        "justification": "Standard single-task delegation. Orchestrator passes target file(s) + interface signatures + constraints only.",
+        "context_scoping": "strictly_scoped_worker",
+        "source": "heuristic_focused_worker"
+    }
+
+
+def route_orchestration(prompt: str, timeout: float = 3.0) -> dict:
+    t0 = time.perf_counter()
+    heuristic = orchestration_heuristics(prompt)
+    if heuristic and heuristic.get("topology") in ("inherit_context", "map_reduce", "direct"):
+        elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
+        heuristic["status"] = "heuristic"
+        heuristic["elapsed_ms"] = elapsed_ms
+        return heuristic
+
+    result = query_laya(prompt, QUESTION_ORCHESTRATION, timeout=timeout)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+    if result:
+        answers = result.get("answers", {})
+        topology = answers.get("topology", {}).get("choice", heuristic["topology"] if heuristic else "focused_worker")
+        tier = answers.get("worker_tier", {}).get("choice", heuristic["worker_tier"] if heuristic else "flash")
+        workspace = "inherit" if topology == "inherit_context" else ("none" if topology == "direct" else "branch")
+        return {
+            "status": "ok",
+            "topology": topology,
+            "worker_tier": tier,
+            "workspace": workspace,
+            "justification": "Classified via Laya decision engine",
+            "context_scoping": "large_context_inherited" if topology == "inherit_context" else ("fan_out_distilled" if topology == "map_reduce" else "strictly_scoped_worker"),
+            "elapsed_ms": elapsed_ms,
+            "source": "laya_model"
+        }
+
+    if heuristic:
+        heuristic["status"] = "fallback"
+        heuristic["elapsed_ms"] = elapsed_ms
+        return heuristic
+
+    return {
+        "status": "fallback",
+        "topology": "focused_worker",
+        "worker_tier": "flash",
+        "workspace": "branch",
+        "justification": "Default focused worker delegation pattern",
+        "context_scoping": "strictly_scoped_worker",
+        "elapsed_ms": elapsed_ms,
+        "source": "default_standard"
+    }
+
+
+def check_health(timeout: float = 1.0) -> dict | None:
+    try:
+        req = urllib.request.Request(HEALTH_URL)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status == 200:
+                return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    return None
+
+
+def query_laya(prompt: str, questions: dict, timeout: float = 5.0) -> dict | None:
+    payload = {
+        "state": prompt,
+        "questions": questions
+    }
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        SERVER_URL,
+        data=data,
+        headers={"Content-Type": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status == 200:
+                return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    return None
+
+
+def fast_route(prompt: str, timeout: float = 3.0) -> dict:
+    t0 = time.perf_counter()
+    result = query_laya(prompt, QUESTIONS_FAST_ROUTE, timeout=timeout)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+
+    if not result:
+        return {
+            "status": "fallback",
+            "model_tier": "flash",
+            "mode": "interactive",
+            "elapsed_ms": elapsed_ms
+        }
+
+    answers = result.get("answers", {})
+    tier = answers.get("model_tier", {}).get("choice", "flash")
+    interaction = answers.get("interaction", {}).get("choice", "task")
+    mode = "print" if interaction == "qa" else "interactive"
+
+    return {
+        "status": "ok",
+        "model_tier": tier,
+        "mode": mode,
+        "elapsed_ms": elapsed_ms,
+        "answers": answers
+    }
+
+
+def decide(prompt: str, full: bool = False, timeout: float = 5.0) -> dict:
+    t0 = time.perf_counter()
+    questions = QUESTIONS_FULL if full else QUESTIONS_CORE
+    result = query_laya(prompt, questions, timeout=timeout)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+
+    if not result:
+        return {
+            "status": "fallback",
+            "model_tier": "flash",
+            "mode": "interactive",
+            "elapsed_ms": elapsed_ms,
+            "answers": {
+                "model_tier": {"choice": "flash", "confidence": 0.5},
+                "interaction": {"choice": "task", "confidence": 0.5},
+                "complexity": {"score": 1.0},
+                "risk": {"choice": "medium", "confidence": 0.5},
+                "needs_tools": {"value": True, "confidence": 0.5}
+            }
+        }
+
+    answers = result.get("answers", {})
+    tier = answers.get("model_tier", {}).get("choice", "flash")
+    interaction = answers.get("interaction", {}).get("choice", "task")
+    mode = "print" if interaction == "qa" else "interactive"
+
+    return {
+        "status": "ok",
+        "model_tier": tier,
+        "mode": mode,
+        "elapsed_ms": elapsed_ms,
+        "answers": answers,
+        "routing": result.get("routing", {}),
+        "usage": result.get("usage", {})
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Laya System 1 Task Dispatcher & Model Router")
+    subparsers = parser.add_subparsers(dest="command")
+
+    decide_parser = subparsers.add_parser("decide", help="Classify task and recommend model tier")
+    decide_parser.add_argument("prompt", nargs="+", help="User task or prompt to classify")
+    decide_parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+    decide_parser.add_argument("--full", action="store_true", help="Run full 7-question analysis instead of fast core rubric")
+
+    route_parser = subparsers.add_parser("route", help="Fast 2-question classification: model_tier and session mode")
+    route_parser.add_argument("prompt", nargs="+", help="User task or prompt")
+    route_parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+
+    tier_parser = subparsers.add_parser("tier", help="Output only the model tier (flash_lite|flash|pro)")
+    tier_parser.add_argument("prompt", nargs="+", help="User task or prompt")
+
+    mcp_parser = subparsers.add_parser("mcp", help="Classify prompt into optimal MCP tool profile (core|pcb|media|rea|full)")
+    mcp_parser.add_argument("prompt", nargs="+", help="User task or prompt")
+    mcp_parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+
+    orchestrate_parser = subparsers.add_parser("orchestrate", help="Classify task into multi-agent topology (focused_worker|map_reduce|inherit_context|direct)")
+    orchestrate_parser.add_argument("prompt", nargs="+", help="User task or prompt")
+    orchestrate_parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
+
+    subparsers.add_parser("health", help="Check status of Laya daemon")
+    subparsers.add_parser("status", help="Alias for health")
+
+    args_list = sys.argv[1:]
+    if args_list and args_list[0] not in ("decide", "route", "tier", "mcp", "orchestrate", "health", "status", "-h", "--help"):
+        args_list = ["decide"] + args_list
+
+    args = parser.parse_args(args_list)
+
+    if args.command in ("health", "status"):
+        health = check_health()
+        if health:
+            print(json.dumps({"status": "ready", "server": health}, indent=2))
+            sys.exit(0)
+        else:
+            print(json.dumps({"status": "unavailable", "error": "laya.serve daemon not reachable at " + HEALTH_URL}, indent=2))
+            sys.exit(1)
+
+    if args.command == "orchestrate":
+        prompt = " ".join(args.prompt)
+        res = route_orchestration(prompt)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            top = res["topology"]
+            tier = res["worker_tier"]
+            ws = res["workspace"]
+            just = res["justification"]
+            scoping = res["context_scoping"]
+            elapsed = res.get("elapsed_ms", 0)
+            print(f"\033[1;36m[Laya Orchestrator]\033[0m Topology: \033[1m{top}\033[0m | Worker Tier: \033[1m{tier}\033[0m | Workspace: \033[1m{ws}\033[0m ({elapsed}ms)")
+            print(f"  • Scoping Strategy : {scoping}")
+            print(f"  • Justification    : {just}")
+        sys.exit(0)
+
+    if args.command == "mcp":
+        prompt = " ".join(args.prompt)
+        res = route_mcp(prompt)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            print(res["profile"])
+        sys.exit(0)
+
+    if args.command == "route":
+        prompt = " ".join(args.prompt)
+        res = fast_route(prompt)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            print(f"{res['model_tier']} {res['mode']}")
+        sys.exit(0)
+
+    if args.command == "tier":
+        prompt = " ".join(args.prompt)
+        res = fast_route(prompt)
+        print(res.get("model_tier", "flash"))
+        sys.exit(0)
+
+    if args.command == "decide":
+        prompt = " ".join(args.prompt)
+        res = decide(prompt, full=args.full)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            tier = res.get("model_tier", "flash")
+            mode = res.get("mode", "interactive")
+            elapsed = res.get("elapsed_ms", 0)
+            status = res.get("status", "unknown")
+            answers = res.get("answers", {})
+
+            color_tier = {
+                "flash_lite": "\033[1;32mflash_lite\033[0m",
+                "flash": "\033[1;34mflash\033[0m",
+                "pro": "\033[1;35mpro\033[0m"
+            }.get(tier, tier)
+
+            color_mode = "\033[1;33mprint (1-shot direct answer)\033[0m" if mode == "print" else "\033[1;36minteractive session\033[0m"
+
+            print(f"\033[1;36m[Laya System 1 Router]\033[0m {color_tier} | Mode: {color_mode} ({elapsed}ms)")
+            for k, v in answers.items():
+                val = v.get("choice") if "choice" in v else v.get("score") if "score" in v else v.get("value")
+                conf = v.get("confidence") or v.get("answer_confidence") or 0.0
+                print(f"  • {k:22s} : {val} (conf: {conf:.2f})")
+        sys.exit(0)
+
+    parser.print_help()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,20 @@
+{
+  "scenario": "S5",
+  "note": "arguments nested inside a second {name,arguments} envelope must be unwrapped once, not forwarded as keys named 'name'/'arguments'",
+  "declared": [
+    "edit",
+    "read",
+    "write",
+    "bash"
+  ],
+  "calls": [
+    {
+      "name": "edit",
+      "arguments": {
+        "path": "app/views.py",
+        "oldString": "return None",
+        "newString": "return []"
+      }
+    }
+  ]
+}

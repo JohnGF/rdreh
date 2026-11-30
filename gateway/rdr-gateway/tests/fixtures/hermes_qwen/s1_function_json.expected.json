@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Hermes/Llama-style <function=name>{json}</function>",
+  "calls": [
+    {"name": "read", "arguments": {"filePath": "/home/john/git/laya-toolkit/laya-gateway-rs/src/lib.rs"}}
+  ]
+}

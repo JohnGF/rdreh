@@ -1,0 +1,10 @@
+data: {"id":"gen-5","object":"chat.completion.chunk","created":1760000004,"model":"gemini-3.5-flash","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_a","type":"function","function":{"name":"read","arguments":""}}]},"finish_reason":null}]}
+
+data: {"id":"gen-5","object":"chat.completion.chunk","created":1760000004,"model":"gemini-3.5-flash","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"filePath\":\"src/main.rs\"}"}}]},"finish_reason":null}]}
+
+data: {"id":"gen-5","object":"chat.completion.chunk","created":1760000004,"model":"gemini-3.5-flash","choices":[{"index":0,"delta":{"tool_calls":[{"index":1,"id":"call_b","type":"function","function":{"name":"read","arguments":"{\"filePath\":\"Cargo.toml\"}"}}]},"finish_reason":null}]}
+
+data: {"id":"gen-5","object":"chat.completion.chunk","created":1760000004,"model":"gemini-3.5-flash","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+
+data: [DONE]
+

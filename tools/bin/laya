@@ -1,0 +1,3 @@
+#!/bin/sh
+# laya is now an alias of rdr (the rdreh multiplexer).
+exec rdr "$@"

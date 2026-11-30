@@ -1,0 +1,5 @@
+{
+  "scenario": "S7",
+  "note": "Markdown documentation with an example JSON tool call in a code block and inline mention of the tags; must stay text",
+  "calls": []
+}

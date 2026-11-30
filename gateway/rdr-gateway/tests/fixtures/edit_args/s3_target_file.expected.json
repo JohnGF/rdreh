@@ -1,0 +1,20 @@
+{
+  "scenario": "S3",
+  "note": "GPT/Codex-style target_file/old_content/new_content spellings must be canonicalized",
+  "declared": [
+    "edit",
+    "read",
+    "write",
+    "bash"
+  ],
+  "calls": [
+    {
+      "name": "edit",
+      "arguments": {
+        "path": "src/main.rs",
+        "oldString": "fn a() {}",
+        "newString": "fn a() { b() }"
+      }
+    }
+  ]
+}

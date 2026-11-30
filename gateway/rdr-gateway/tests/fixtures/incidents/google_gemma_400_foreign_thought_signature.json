@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-03",
+  "kind": "backend_error",
+  "backend": "Google gemma-4-26b-a4b-it (Free Tier)",
+  "status": 400,
+  "expect": "none",
+  "summary": "History carried a Gemini thought_signature after a mid-conversation model switch. A request-shape bug, not a backend fault: no cooldown.",
+  "body": "[{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains a thought_signature from a previous model response, but this model does not support it. Signatures can only be sent back to the model that produced them; remove them from earlier turns when switching models.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n]"
+}

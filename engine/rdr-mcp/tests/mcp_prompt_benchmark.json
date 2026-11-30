@@ -1,0 +1,286 @@
+{
+  "version": "1.0.0",
+  "description": "In-depth prompt benchmark dataset for Laya MCP Gateway routing and gating",
+  "test_cases": [
+    {
+      "id": "pcb_01_capacitive_drc",
+      "domain": "pcb_sensor_fab",
+      "prompt": "Check DRC clearances and minimum trace widths on our 4-layer capacitive sensing board",
+      "expected_categories": ["core", "kicad"],
+      "expected_tools": ["run_drc", "get_drc_violations", "search_jlcpcb_parts"],
+      "forbidden_tools": ["rea_analyze_binary", "li_publish_post", "jules_create_session"]
+    },
+    {
+      "id": "pcb_02_lcsc_parts",
+      "domain": "pcb_sensor_fab",
+      "prompt": "Search LCSC catalog for 100nF 0402 ceramic capacitors and find JLCPCB part numbers",
+      "expected_categories": ["core", "kicad"],
+      "expected_tools": ["search_jlcpcb_parts"],
+      "forbidden_tools": ["open_binary", "li_status"]
+    },
+    {
+      "id": "pcb_03_easyeda_footprint",
+      "domain": "pcb_sensor_fab",
+      "prompt": "Import EasyEDA footprint C2040 into KiCad footprint library for the tactile sensor",
+      "expected_categories": ["core", "kicad"],
+      "expected_tools": ["search_footprints"],
+      "forbidden_tools": ["decompile_function", "jules_create_session"]
+    },
+    {
+      "id": "pcb_04_electrode_keepouts",
+      "domain": "pcb_sensor_fab",
+      "prompt": "Generate ground void keepouts under the diamond electrode pads to reduce parasitic capacitance",
+      "expected_categories": ["core", "kicad"],
+      "expected_tools": ["drc_inspect"],
+      "forbidden_tools": ["rea_analyze_binary"]
+    },
+    {
+      "id": "pcb_05_schematic_netlist",
+      "domain": "pcb_sensor_fab",
+      "prompt": "Audit the schematic netlist for floating ground pins and unconnected power nets",
+      "expected_categories": ["core", "kicad"],
+      "expected_tools": ["list_schematic_nets", "validate_schematic"],
+      "forbidden_tools": ["open_binary"]
+    },
+    {
+      "id": "pcb_06_gerber_export",
+      "domain": "pcb_sensor_fab",
+      "prompt": "Export gerber drill files and pick-and-place BOM for SMT fabrication assembly",
+      "expected_categories": ["core", "kicad"],
+      "expected_tools": ["get_design_rules"],
+      "forbidden_tools": ["li_publish_post"]
+    },
+    {
+      "id": "pcb_07_silkscreen_optimization",
+      "domain": "pcb_sensor_fab",
+      "prompt": "Optimize silkscreen text orientation and clearance away from soldered QFN thermal pads",
+      "expected_categories": ["core", "kicad"],
+      "expected_tools": ["get_component_list"],
+      "forbidden_tools": ["jules_create_session"]
+    },
+    {
+      "id": "rea_01_ghidra_decompile",
+      "domain": "reverse_engineering",
+      "prompt": "Decompile the main cryptographic dispatch routine in this stripped ARM64 ELF binary with Ghidra",
+      "expected_categories": ["core", "rea"],
+      "expected_tools": ["open_binary", "procedure_pseudo_code"],
+      "forbidden_tools": ["kicad_board_audit", "li_publish_post"]
+    },
+    {
+      "id": "rea_02_frida_hook",
+      "domain": "reverse_engineering",
+      "prompt": "Attach a Frida script to hook SSL_read and dump unencrypted TLS payloads from the process",
+      "expected_categories": ["core", "rea"],
+      "expected_tools": ["open_binary"],
+      "forbidden_tools": ["search_jlcpcb_parts"]
+    },
+    {
+      "id": "rea_03_rizin_disassembly",
+      "domain": "reverse_engineering",
+      "prompt": "Inspect Rizin disassembly at address 0x401000 and trace xrefs to the license check string",
+      "expected_categories": ["core", "rea"],
+      "expected_tools": ["procedure_pseudo_code", "open_binary"],
+      "forbidden_tools": ["jules_create_session"]
+    },
+    {
+      "id": "rea_04_asar_unpack",
+      "domain": "reverse_engineering",
+      "prompt": "Unpack the Electron app ASAR bundle and analyze the main background script for hardcoded secrets",
+      "expected_categories": ["core", "rea"],
+      "expected_tools": ["open_binary"],
+      "forbidden_tools": ["kicad_board_audit"]
+    },
+    {
+      "id": "rea_05_dwarf_symbols",
+      "domain": "reverse_engineering",
+      "prompt": "Extract DWARF debug symbols and reconstruct struct layouts from the libcore.so library",
+      "expected_categories": ["core", "rea"],
+      "expected_tools": ["open_binary", "procedure_pseudo_code"],
+      "forbidden_tools": ["li_publish_post"]
+    },
+    {
+      "id": "rea_06_gdb_watchpoint",
+      "domain": "reverse_engineering",
+      "prompt": "Set GDB hardware watchpoint on the state pointer to catch memory corruption trace",
+      "expected_categories": ["core", "rea"],
+      "expected_tools": ["open_binary"],
+      "forbidden_tools": ["inspect_fabrication_drc"]
+    },
+    {
+      "id": "jules_01_github_actions_matrix",
+      "domain": "devops_ci_cd",
+      "prompt": "Use Jules to create a GitHub Actions CI workflow with matrix builds for Linux, macOS, and Windows",
+      "expected_categories": ["core", "jules"],
+      "expected_tools": ["jules_create_session"],
+      "forbidden_tools": ["rea_analyze_binary", "kicad_board_audit"]
+    },
+    {
+      "id": "jules_02_cloud_run_deploy",
+      "domain": "devops_ci_cd",
+      "prompt": "Deploy the containerized Rust service to Google Cloud Run using our CI/CD pipeline",
+      "expected_categories": ["cloud", "core", "jules"],
+      "expected_tools": ["jules_create_session"],
+      "forbidden_tools": ["open_binary", "search_jlcpcb_parts"]
+    },
+    {
+      "id": "jules_03_release_pipeline",
+      "domain": "devops_ci_cd",
+      "prompt": "Automate semantic release tagging and publish binary artifacts to GitHub Releases on tag push pipeline",
+      "expected_categories": ["core", "jules"],
+      "expected_tools": ["jules_create_session"],
+      "forbidden_tools": ["li_publish_post"]
+    },
+    {
+      "id": "jules_04_docker_ghcr",
+      "domain": "devops_ci_cd",
+      "prompt": "Configure a deploy workflow that runs integration tests and pushes Docker images to GHCR",
+      "expected_categories": ["core", "jules"],
+      "expected_tools": ["jules_create_session"],
+      "forbidden_tools": ["kicad_board_audit"]
+    },
+    {
+      "id": "linkedin_01_open_source_release",
+      "domain": "linkedin_social",
+      "prompt": "Draft a technical LinkedIn post announcing our open-source release of the sub-millisecond MCP gateway",
+      "expected_categories": ["core", "marketing"],
+      "expected_tools": ["li_status", "li_publish_post"],
+      "forbidden_tools": ["rea_analyze_binary", "kicad_board_audit"]
+    },
+    {
+      "id": "linkedin_02_paper_publication",
+      "domain": "linkedin_social",
+      "prompt": "Write a post to share on my professional network highlighting our IEEE paper publication on capacitive sensors",
+      "expected_categories": ["core", "marketing"],
+      "expected_tools": ["li_publish_post"],
+      "forbidden_tools": ["jules_create_session"]
+    },
+    {
+      "id": "linkedin_03_robotics_demo",
+      "domain": "linkedin_social",
+      "prompt": "Create an engaging post summarizing key takeaways from our robotics demonstration for our industry connections",
+      "expected_categories": ["core", "marketing"],
+      "expected_tools": ["li_status", "li_publish_post"],
+      "forbidden_tools": ["open_binary"]
+    },
+    {
+      "id": "linkedin_04_efficiency_milestone",
+      "domain": "linkedin_social",
+      "prompt": "Draft an announcement for our followers explaining how we cut LLM token consumption by 90% using prompt gating",
+      "expected_categories": ["core", "marketing"],
+      "expected_tools": ["li_publish_post"],
+      "forbidden_tools": ["kicad_board_audit"]
+    },
+    {
+      "id": "hybrid_01_pcb_social",
+      "domain": "hybrid_multidomain",
+      "prompt": "Draft a LinkedIn post explaining how we designed diamond electrode PCBs for wearable capacitive touch",
+      "expected_categories": ["core", "kicad", "marketing"],
+      "expected_tools": ["run_drc", "li_publish_post"],
+      "forbidden_tools": ["rea_analyze_binary"]
+    },
+    {
+      "id": "hybrid_02_rea_social",
+      "domain": "hybrid_multidomain",
+      "prompt": "Draft a LinkedIn post explaining how we used Ghidra to reverse engineer the proprietary sensor protocol",
+      "expected_categories": ["core", "rea", "marketing"],
+      "expected_tools": ["open_binary", "procedure_pseudo_code", "li_publish_post"],
+      "forbidden_tools": ["search_jlcpcb_parts"]
+    },
+    {
+      "id": "hybrid_03_pcb_devops",
+      "domain": "hybrid_multidomain",
+      "prompt": "Deploy our automated KiCad DRC test workflow to GitHub Actions via Jules",
+      "expected_categories": ["core", "kicad", "jules"],
+      "expected_tools": ["run_drc", "jules_create_session"],
+      "forbidden_tools": ["li_publish_post", "open_binary"]
+    },
+    {
+      "id": "fp_01_atomic_cas",
+      "domain": "adversarial_false_positives",
+      "prompt": "Implement a lock-free ring buffer using atomic CAS operations and Arc<UnsafeCell<T>>",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch", "laya_predict", "laya_preset"],
+      "forbidden_tools": ["kicad_board_audit", "rea_analyze_binary", "jules_create_session", "li_publish_post"]
+    },
+    {
+      "id": "fp_02_http_post",
+      "domain": "adversarial_false_positives",
+      "prompt": "Send an HTTP POST request to the OAuth2 token endpoint with client credentials",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["li_publish_post", "li_status"]
+    },
+    {
+      "id": "fp_03_sql_forum_posts",
+      "domain": "adversarial_false_positives",
+      "prompt": "Write a SQL migration to add a post_status column to the forum_posts table",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["li_publish_post", "li_status"]
+    },
+    {
+      "id": "fp_04_binary_search_algo",
+      "domain": "adversarial_false_positives",
+      "prompt": "Implement binary search in Rust for a sorted array of integers",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["rea_analyze_binary", "open_binary"]
+    },
+    {
+      "id": "fp_05_binary_search_tree",
+      "domain": "adversarial_false_positives",
+      "prompt": "Implement a self-balancing binary search tree with red-black rotations",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["rea_analyze_binary", "open_binary"]
+    },
+    {
+      "id": "fp_06_sorting_complexity",
+      "domain": "adversarial_false_positives",
+      "prompt": "Explain the time complexity difference between quicksort and mergesort on a singly-linked list",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["kicad_board_audit", "rea_analyze_binary"]
+    },
+    {
+      "id": "fp_07_json_stream_p99",
+      "domain": "adversarial_false_positives",
+      "prompt": "Parse JSON lines stream and calculate rolling p99 latency in Python using a heap",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["kicad_board_audit", "li_publish_post"]
+    },
+    {
+      "id": "fp_08_nginx_proxy",
+      "domain": "adversarial_false_positives",
+      "prompt": "Configure Nginx reverse proxy with gzip compression, rate limiting, and SSL certificates",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["rea_analyze_binary", "jules_create_session"]
+    },
+    {
+      "id": "fp_09_git_hooks",
+      "domain": "adversarial_false_positives",
+      "prompt": "Write a pre-commit and post-commit git hook to run cargo clippy and fmt before pushing",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["li_publish_post", "jules_create_session"]
+    },
+    {
+      "id": "fp_10_node_event_loop",
+      "domain": "adversarial_false_positives",
+      "prompt": "Debug a memory leak in the node.js event loop caused by unremoved EventEmitter listeners",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["kicad_board_audit", "rea_analyze_binary"]
+    },
+    {
+      "id": "fp_11_css_grid",
+      "domain": "adversarial_false_positives",
+      "prompt": "Create a CSS grid layout with auto-fit minmax responsive columns and flexbox alignment",
+      "expected_categories": ["core"],
+      "expected_tools": ["laya_status", "laya_dispatch"],
+      "forbidden_tools": ["kicad_board_audit", "li_publish_post", "rea_analyze_binary", "jules_create_session"]
+    }
+  ]
+}

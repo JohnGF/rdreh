@@ -1,0 +1,3 @@
+<tool_call>
+{'name': 'bash', 'arguments': {'command': 'pwd', 'description': 'Print working directory'}}
+</tool_call>

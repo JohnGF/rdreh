@@ -1,0 +1,9 @@
+## Tool call format
+
+Hermes-style models wrap each call in a tag. An example of what the model emits:
+
+```json
+{"name": "read", "arguments": {"filePath": "README.md"}}
+```
+
+When this appears inside `<tool_call>` ... `</tool_call>` tags, Laya converts it. Plain documentation like this page should never be converted.

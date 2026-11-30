@@ -1,0 +1,4 @@
+Before I change the build, I need to know which target you want.
+<tool_call>
+{"name": "question", "arguments": {"questions": [{"question": "Which board should the firmware target?", "header": "Target", "options": [{"label": "ESP32-S3", "description": "Current dev kit"}, {"label": "nRF52840", "description": "Low-power variant"}], "multiple": false}]}}
+</tool_call>

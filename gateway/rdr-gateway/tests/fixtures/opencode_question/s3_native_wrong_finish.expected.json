@@ -1,0 +1,8 @@
+{
+  "scenario": "S3",
+  "note": "Failure mode C: structured question tool_call present but upstream finish_reason is 'stop' instead of 'tool_calls'",
+  "pre_text": "I need one decision from you.",
+  "calls": [
+    {"name": "question", "arguments": {"questions": [{"question": "Deploy now?", "header": "Deploy", "options": [{"label": "Yes", "description": "Ship it"}, {"label": "No", "description": "Wait"}]}]}}
+  ]
+}

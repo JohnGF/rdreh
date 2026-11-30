@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Trailing commas inside the <tool_call> JSON (invalid strict JSON)",
+  "calls": [
+    {"name": "bash", "arguments": {"command": "ls src/routing", "description": "List routing modules"}}
+  ]
+}

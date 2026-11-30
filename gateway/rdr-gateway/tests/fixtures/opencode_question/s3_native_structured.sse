@@ -1,0 +1,12 @@
+data: {"id":"gen-2","object":"chat.completion.chunk","created":1760000001,"model":"google/gemma-4-31b-it:free","choices":[{"index":0,"delta":{"role":"assistant","content":null,"tool_calls":[{"index":0,"id":"call_q1","type":"function","function":{"name":"question","arguments":""}}]},"finish_reason":null}]}
+
+data: {"id":"gen-2","object":"chat.completion.chunk","created":1760000001,"model":"google/gemma-4-31b-it:free","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"questions\":[{\"question\":\"Which "}}]},"finish_reason":null}]}
+
+data: {"id":"gen-2","object":"chat.completion.chunk","created":1760000001,"model":"google/gemma-4-31b-it:free","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"license?\",\"header\":\"License\",\"options\":[{\"label\":\"MIT\",\"description\":\"Permissive\"},"}}]},"finish_reason":null}]}
+
+data: {"id":"gen-2","object":"chat.completion.chunk","created":1760000001,"model":"google/gemma-4-31b-it:free","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"label\":\"GPL-3.0\",\"description\":\"Copyleft\"}]}]}"}}]},"finish_reason":null}]}
+
+data: {"id":"gen-2","object":"chat.completion.chunk","created":1760000001,"model":"google/gemma-4-31b-it:free","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+
+data: [DONE]
+

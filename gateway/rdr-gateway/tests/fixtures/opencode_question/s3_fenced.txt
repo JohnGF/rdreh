@@ -1,0 +1,3 @@
+```json
+{"name": "question", "arguments": {"questions": [{"question": "Should I overwrite the existing config?", "header": "Overwrite", "options": [{"label": "Yes", "description": "Replace laya.toml"}, {"label": "No", "description": "Keep current file"}]}]}}
+```

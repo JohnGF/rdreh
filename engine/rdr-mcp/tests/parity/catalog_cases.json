@@ -1,0 +1,127 @@
+{
+ "reference": "/home/john/.local/share/laya/laya",
+ "cloud": {
+  "timeout_seconds": 180,
+  "blocked_env": [
+   "AWS_ACCESS_KEY_ID",
+   "AWS_SECRET_ACCESS_KEY",
+   "AWS_SESSION_TOKEN",
+   "GOOGLE_APPLICATION_CREDENTIALS",
+   "ARM_CLIENT_SECRET",
+   "AZURE_CLIENT_SECRET",
+   "CLOUDFLARE_API_TOKEN",
+   "CF_API_TOKEN",
+   "DIGITALOCEAN_TOKEN"
+  ],
+  "wrappers": [
+   {
+    "name": "aws",
+    "fish_fn": "aws",
+    "description": "AWS CLI in an ephemeral Podman container (s3, iam, ec2, sts, ...).",
+    "default_subcommand": "help"
+   },
+   {
+    "name": "gcloud",
+    "fish_fn": "gcloud",
+    "description": "Google Cloud CLI in an ephemeral Podman container (compute, storage, run, ...).",
+    "default_subcommand": "help"
+   },
+   {
+    "name": "az",
+    "fish_fn": "az",
+    "description": "Azure CLI in an ephemeral Podman container (group, vm, storage, ...).",
+    "default_subcommand": "help"
+   },
+   {
+    "name": "tofu",
+    "fish_fn": "tf",
+    "description": "OpenTofu with the shared plugin cache. Run against dotfiles/infra/<cloud>.",
+    "default_subcommand": "version"
+   },
+   {
+    "name": "cf-dns",
+    "fish_fn": "cf-dns",
+    "description": "Cloudflare DNS wrapper (list/add/remove records).",
+    "default_subcommand": "--help"
+   },
+   {
+    "name": "wrangler",
+    "fish_fn": "wrangler",
+    "description": "Cloudflare Wrangler CLI in an ephemeral Podman container (workers, pages, d1, kv, r2, ai, ...).",
+    "default_subcommand": "whoami"
+   },
+   {
+    "name": "cf-api",
+    "fish_fn": "cf-api",
+    "description": "Cloudflare REST API v4 wrapper (zones, cache purge, WAF, SSL, rules, raw REST endpoints).",
+    "default_subcommand": "zones"
+   },
+   {
+    "name": "cloud-status",
+    "fish_fn": "cloud-status",
+    "description": "Report which multi-cloud credentials and plugin caches are available.",
+    "default_subcommand": ""
+   }
+  ],
+  "tools": [
+   {
+    "name": "cloud_status",
+    "description": "Report the multi-cloud toolchain state: which of aws/gcloud/az/tofu are installed, whether the RAM-disk credential file is present, and whether each provider is authenticated. Call this before any other cloud tool. Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server.",
+    "python_function": "cloud_status_tool",
+    "docstring": "Report multi-cloud credential and toolchain state."
+   },
+   {
+    "name": "cloud_aws",
+    "description": "AWS CLI in an ephemeral Podman container (s3, iam, ec2, sts, ...). Pass CLI args as a single string, e.g. 's3 ls'. Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server.",
+    "python_function": "cloud_aws_tool",
+    "docstring": "Run the AWS CLI wrapper."
+   },
+   {
+    "name": "cloud_gcloud",
+    "description": "Google Cloud CLI in an ephemeral Podman container (compute, storage, run, ...). Pass CLI args as a single string, e.g. 'compute instances list'. Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server.",
+    "python_function": "cloud_gcloud_tool",
+    "docstring": "Run the gcloud wrapper."
+   },
+   {
+    "name": "cloud_az",
+    "description": "Azure CLI in an ephemeral Podman container (group, vm, storage, ...). Pass CLI args as a single string, e.g. 'group list'. Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server.",
+    "python_function": "cloud_az_tool",
+    "docstring": "Run the Azure CLI wrapper."
+   },
+   {
+    "name": "cloud_tofu",
+    "description": "OpenTofu with the shared plugin cache. Run against dotfiles/infra/<cloud>. Pass args as a single string, e.g. 'plan -chdir=/home/john/dotfiles/infra/aws'. Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server.",
+    "python_function": "cloud_tofu_tool",
+    "docstring": "Run the OpenTofu wrapper."
+   },
+   {
+    "name": "cloud_dns",
+    "description": "Cloudflare DNS wrapper (list/add/remove records). Pass args as a single string, e.g. 'list example.com'. Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server.",
+    "python_function": "cloud_dns_tool",
+    "docstring": "Run the Cloudflare DNS wrapper."
+   },
+   {
+    "name": "cloud_wrangler",
+    "description": "Cloudflare Wrangler CLI in an ephemeral Podman container (workers, pages, d1, kv, r2, ai, ...). Pass CLI args as a single string, e.g. 'whoami' or 'pages project list'. Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server.",
+    "python_function": "cloud_wrangler_tool",
+    "docstring": "Run the Cloudflare Wrangler CLI wrapper."
+   },
+   {
+    "name": "cloud_cloudflare",
+    "description": "Cloudflare REST API v4 wrapper (zones, cache purge, WAF, SSL, rules, raw REST endpoints). Pass args as a single string, e.g. 'zones' or 'purge example.com' or 'get /zones/:zone_id/settings'. Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server.",
+    "python_function": "cloud_cloudflare_tool",
+    "docstring": "Run the Cloudflare REST API v4 wrapper."
+   }
+  ],
+  "status_doc": "Report the multi-cloud toolchain state: which of aws/gcloud/az/tofu are installed, whether the RAM-disk credential file is present, and whether each provider is authenticated. Call this before any other cloud tool.",
+  "cloud_hint": " Runs through the host's dotfiles wrapper; credentials are sourced by the wrapper from the RAM disk and are never seen by this server."
+ },
+ "device": {
+  "env_key": "LAYA_DEVICE"
+ },
+ "native": {
+  "functions": [
+   "execute_jules_action"
+  ]
+ }
+}

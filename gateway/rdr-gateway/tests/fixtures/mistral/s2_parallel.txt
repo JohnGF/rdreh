@@ -1,0 +1,1 @@
+[TOOL_CALLS][{"name": "grep", "arguments": {"pattern": "ManagedStream", "include": "*.rs"}}, {"name": "glob", "arguments": {"pattern": "tests/*.rs"}}]

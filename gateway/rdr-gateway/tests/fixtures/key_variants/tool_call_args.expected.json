@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "<tool_call> JSON using 'args' key (Gemini-style naming)",
+  "calls": [
+    {"name": "grep", "arguments": {"pattern": "finish_reason", "path": "src"}}
+  ]
+}

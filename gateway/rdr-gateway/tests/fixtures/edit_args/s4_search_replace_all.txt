@@ -1,0 +1,3 @@
+<tool_call>
+{"name": "edit", "arguments": {"search": "ENABLE_TLS=0", "replace": "ENABLE_TLS=1", "file": "build/config.mk", "replaceAll": "true"}}
+</tool_call>

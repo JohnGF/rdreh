@@ -1,0 +1,7 @@
+{
+  "scenario": "S3",
+  "note": "Control: well-formed native streamed tool_calls for question; must pass through intact",
+  "calls": [
+    {"name": "question", "arguments": {"questions": [{"question": "Which license?", "header": "License", "options": [{"label": "MIT", "description": "Permissive"}, {"label": "GPL-3.0", "description": "Copyleft"}]}]}}
+  ]
+}

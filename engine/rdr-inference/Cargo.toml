@@ -1,0 +1,15 @@
+[package]
+name = "rdr-inference"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "rdr_inference"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+tracing = "0.1"
+tokenizers = { version = "0.21", default-features = false, features = ["onig"] }
+ort = { version = "2.0.0-rc.13", default-features = false, features = ["load-dynamic", "download-binaries", "tls-rustls", "ndarray", "cuda"] }

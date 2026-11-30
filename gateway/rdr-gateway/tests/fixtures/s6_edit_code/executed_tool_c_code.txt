@@ -1,0 +1,1 @@
+Executed tool edit with arguments: {"filePath": "firmware/main/uart.c", "oldString": "void uart_init(void) {\n}", "newString": "void uart_init(void) {\n    /* 115200 8N1 — no flow control */\n    uart_config_t cfg = { .baud_rate = 115200, .data_bits = UART_DATA_8_BITS };\n    ESP_ERROR_CHECK(uart_param_config(UART_NUM_0, &cfg));\n    printf(\"uart {ready}\\n\");\n}"}

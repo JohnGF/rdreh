@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Entire assistant turn is a bare {\"name\":..,\"arguments\":..} object",
+  "calls": [
+    {"name": "read", "arguments": {"filePath": "src/routing/tool_adapter.rs", "offset": 1, "limit": 200}}
+  ]
+}

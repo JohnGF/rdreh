@@ -1,0 +1,29 @@
+#!/bin/sh
+# Compatibility alias.
+#
+# The MCP multiplexer now builds as `rdr-mcp-server` (apps/rdr-mcp-server).
+# External MCP client configs that still name `rdr-mcp-rs` keep working: this
+# shim execs the renamed binary with the same stdio contract.
+#
+# Prefer `rdr-mcp-server` in new configuration.
+set -eu
+
+# Resolve through the ~/.local/bin symlink install.sh creates.
+self=$(readlink -f -- "$0" 2>/dev/null || printf '%s' "$0")
+root=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
+
+for candidate in \
+    "$root/target/release/rdr-mcp-server" \
+    "$root/target/debug/rdr-mcp-server"
+do
+    if [ -x "$candidate" ]; then
+        exec "$candidate" "$@"
+    fi
+done
+
+if command -v rdr-mcp-server >/dev/null 2>&1; then
+    exec rdr-mcp-server "$@"
+fi
+
+echo "rdr-mcp-rs: rdr-mcp-server not found; build it with 'cargo build --release -p rdr-mcp-server'" >&2
+exit 127

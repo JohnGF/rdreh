@@ -1,0 +1,8 @@
+{
+  "scenario": "S2",
+  "note": "Control: native parallel structured tool_calls; must pass through intact",
+  "calls": [
+    {"name": "read", "arguments": {"filePath": "src/main.rs"}},
+    {"name": "read", "arguments": {"filePath": "Cargo.toml"}}
+  ]
+}

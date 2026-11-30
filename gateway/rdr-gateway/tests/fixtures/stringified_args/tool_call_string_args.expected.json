@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "arguments given as a JSON-encoded string instead of an object",
+  "calls": [
+    {"name": "bash", "arguments": {"command": "cargo build --release", "timeout": 600000}}
+  ]
+}

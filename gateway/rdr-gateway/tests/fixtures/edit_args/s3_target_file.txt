@@ -1,0 +1,3 @@
+<tool_call>
+{"name": "edit", "arguments": {"target_file": "src/main.rs", "old_content": "fn a() {}", "new_content": "fn a() { b() }"}}
+</tool_call>

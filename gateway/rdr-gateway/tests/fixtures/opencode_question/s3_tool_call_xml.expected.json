@@ -1,0 +1,8 @@
+{
+  "scenario": "S3",
+  "note": "OpenCode question tool emitted as text inside <tool_call>; nested arrays of objects in arguments",
+  "pre_text": "Before I change the build, I need to know which target you want.",
+  "calls": [
+    {"name": "question", "arguments": {"questions": [{"question": "Which board should the firmware target?", "header": "Target", "options": [{"label": "ESP32-S3", "description": "Current dev kit"}, {"label": "nRF52840", "description": "Low-power variant"}], "multiple": false}]}}
+  ]
+}

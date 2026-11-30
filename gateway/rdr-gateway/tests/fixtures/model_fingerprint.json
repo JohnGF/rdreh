@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "generated_by": "laya-classify --json (System 1 ModernBERT, laya_model.onnx @ 2026-10-12)",
+  "purpose": [
+    "Byte-level fingerprint of the ONNX runtime, NOT a suitability judgement.",
+    "If these fail, the runtime/tensor layout or the model weights changed -- investigate before",
+    "trusting any routing result. A legitimate model upgrade means regenerating this file."
+  ],
+  "tolerance": 0.0005,
+  "inputs": [
+    {
+      "prompt": "fingerprint alpha",
+      "p_qa": 0.453829,
+      "p_lite": 0.351885,
+      "p_med": 0.315876,
+      "p_pro": 0.332239
+    },
+    {
+      "prompt": "fingerprint beta",
+      "p_qa": 0.435456,
+      "p_lite": 0.373403,
+      "p_med": 0.353215,
+      "p_pro": 0.273383
+    },
+    {
+      "prompt": "fingerprint gamma",
+      "p_qa": 0.430561,
+      "p_lite": 0.281576,
+      "p_med": 0.320512,
+      "p_pro": 0.397913
+    },
+    {
+      "prompt": "add.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "p_qa": 0.156720,
+      "p_lite": 0.285681,
+      "p_med": 0.369714,
+      "p_pro": 0.344605
+    }
+  ]
+}

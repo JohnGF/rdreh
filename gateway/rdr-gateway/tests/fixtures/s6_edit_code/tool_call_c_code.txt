@@ -1,0 +1,4 @@
+I'll fix the off-by-one in the ADC loop — the bound must be exclusive.
+<tool_call>
+{"name": "edit_file", "arguments": {"path": "firmware/main/adc.c", "old_string": "for (int i = 0; i <= N_SAMPLES; i++) {\n    buf[i] = adc_read(ch);\n}", "new_string": "/* Sample loop \u2014 bound is exclusive */\nfor (int i = 0; i < N_SAMPLES; i++) {\n    buf[i] = adc_read(ch);\n    if (buf[i] > MAX) { printf(\"clip: %d\\n\", buf[i]); }\n}\nconst char *msg = \"done {ok}\";"}}
+</tool_call>

@@ -1,0 +1,8 @@
+{
+  "scenario": "S1",
+  "note": "Tool call emitted as a fenced ```json block without any XML wrapper",
+  "pre_text": "I'll list the files in the repository root.",
+  "calls": [
+    {"name": "bash", "arguments": {"command": "ls -la", "description": "List files in repo root"}}
+  ]
+}

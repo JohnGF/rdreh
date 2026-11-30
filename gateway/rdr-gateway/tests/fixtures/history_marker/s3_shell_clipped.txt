@@ -1,0 +1,1 @@
+Executed tool shell with arguments: {"command": "ping -c 5 192.168.2.1 && ping -c 5 192.168.1.254

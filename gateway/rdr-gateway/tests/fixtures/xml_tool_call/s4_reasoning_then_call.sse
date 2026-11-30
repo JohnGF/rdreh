@@ -1,0 +1,16 @@
+data: {"id":"gen-1","object":"chat.completion.chunk","created":1760000000,"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"The user wants the build config. "},"finish_reason":null}]}
+
+data: {"id":"gen-1","object":"chat.completion.chunk","created":1760000000,"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","choices":[{"index":0,"delta":{"content":"","reasoning":"I should read Cargo.toml first."},"finish_reason":null}]}
+
+data: {"id":"gen-1","object":"chat.completion.chunk","created":1760000000,"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","choices":[{"index":0,"delta":{"content":"Let me check the manifest.\n<tool"},"finish_reason":null}]}
+
+data: {"id":"gen-1","object":"chat.completion.chunk","created":1760000000,"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","choices":[{"index":0,"delta":{"content":"_call>\n{\"name\": \"read\", \"argu"},"finish_reason":null}]}
+
+data: {"id":"gen-1","object":"chat.completion.chunk","created":1760000000,"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","choices":[{"index":0,"delta":{"content":"ments\": {\"filePath\": \"Cargo.toml\"}}\n</tool_"},"finish_reason":null}]}
+
+data: {"id":"gen-1","object":"chat.completion.chunk","created":1760000000,"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","choices":[{"index":0,"delta":{"content":"call>"},"finish_reason":null}]}
+
+data: {"id":"gen-1","object":"chat.completion.chunk","created":1760000000,"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

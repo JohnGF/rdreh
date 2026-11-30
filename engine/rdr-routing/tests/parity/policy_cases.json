@@ -1,0 +1,1691 @@
+{
+  "generated_by": "tests/parity/gen_policy_cases.py",
+  "python_reference": "~/.local/share/laya",
+  "notes": "Corpus for the Rust port of laya/router.py + laya/lang.py. Regenerate with: uv run --no-project python tests/parity/gen_policy_cases.py",
+  "cases": [
+    {
+      "id": "english_plain",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "english_short_imperative",
+      "state": "Cancel my order",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "Latin script, language not identified and no non-English letters; using default (english)",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "english_acronyms",
+      "state": "Deploy the API to GCP and check the SLO for the MON service.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "english_cafe_loanword",
+      "state": "We met at the café and reviewed the résumé together.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script, language not identified but 6% non-English letters; not safe for the English checkpoint",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "english_dotted_version",
+      "state": "Upgrade v1.2.3 to v2.0.0 on the staging cluster please.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "code_python",
+      "state": "def handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "code_traceback",
+      "state": "Traceback (most recent call last):\n  File \"/srv/app/main.py\", line 42, in handle\n    return service.call(payload)\nValueError: missing field 'account_id'\n",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "code_slash_compounds",
+      "state": "The Nav/Com and OS/2 legacy systems still run on site.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "code_call_expression",
+      "state": "Check round(el, 2) and non_english before shipping.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "urls_plain",
+      "state": "See https://github.com/convaiinnovations/laya for the weights.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "urls_query",
+      "state": "Fetch https://example.com/os/2?x=1 and cache the response.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "emails",
+      "state": "Contact a.silva@example.com about the invoice dispute.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "hindi",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (devanagari, 100% of letters); the English checkpoint cannot read it",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "korean",
+      "state": "이 요청은 한국어로 작성되었습니다. 가능한 한 빨리 처리해 주세요.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (hangul, 100% of letters); the English checkpoint cannot read it",
+        "script": "hangul",
+        "is_english": false
+      }
+    },
+    {
+      "id": "arabic",
+      "state": "هذا الطلب مكتوب باللغة العربية ونحتاج إلى معالجته بسرعة.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (arabic, 100% of letters); the English checkpoint cannot read it",
+        "script": "arabic",
+        "is_english": false
+      }
+    },
+    {
+      "id": "cyrillic_russian",
+      "state": "Этот запрос написан на русском языке, и его нужно обработать быстро.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (cyrillic, 100% of letters); the English checkpoint cannot read it",
+        "script": "cyrillic",
+        "is_english": false
+      }
+    },
+    {
+      "id": "chinese",
+      "state": "这个请求是用中文写的，我们需要尽快处理。",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (han, 100% of letters); the English checkpoint cannot read it",
+        "script": "han",
+        "is_english": false
+      }
+    },
+    {
+      "id": "japanese",
+      "state": "このリクエストは日本語で書かれています。早めに対応してください。",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (kana, 100% of letters); the English checkpoint cannot read it",
+        "script": "kana",
+        "is_english": false
+      }
+    },
+    {
+      "id": "greek",
+      "state": "Αυτό το αίτημα είναι γραμμένο στα ελληνικά και πρέπει να διεκπεραιωθεί γρήγορα.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (greek, 100% of letters); the English checkpoint cannot read it",
+        "script": "greek",
+        "is_english": false
+      }
+    },
+    {
+      "id": "thai",
+      "state": "คำขอนี้เขียนเป็นภาษาไทยและต้องดำเนินการโดยเร็ว",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (thai, 100% of letters); the English checkpoint cannot read it",
+        "script": "thai",
+        "is_english": false
+      }
+    },
+    {
+      "id": "bengali",
+      "state": "এই অনুরোধটি বাংলায় লেখা হয়েছে এবং দ্রুত সম্পন্ন করা প্রয়োজন।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (bengali, 100% of letters); the English checkpoint cannot read it",
+        "script": "bengali",
+        "is_english": false
+      }
+    },
+    {
+      "id": "mixed_english_hindi",
+      "state": "Ticket note: यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (devanagari, 73% of letters); the English checkpoint cannot read it",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "mixed_brand_before_chinese",
+      "state": "Order code ABC123 for 这个请求是用中文写的，我们需要尽快处理。",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (han, 55% of letters); the English checkpoint cannot read it",
+        "script": "han",
+        "is_english": false
+      }
+    },
+    {
+      "id": "mixed_structured_german",
+      "state": {
+        "summary": "Customer cannot log in and asks for help with the account.",
+        "note": "Der Kunde kann sich nicht anmelden und braucht dringend Hilfe beim Zugang.",
+        "agent": "Agent replied with the standard reset link and closed the ticket."
+      },
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script, mostly English, but a line or field reads as 'de' ('Der Kunde kann sich nicht anmelden und braucht dringend Hilf'); the English checkpoint cannot read it",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "mixed_structured_english",
+      "state": {
+        "summary": "Customer asks for a refund on the last invoice.",
+        "note": "Agent confirmed the refund and sent the receipt."
+      },
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "german",
+      "state": "Der Kunde kann sich nicht anmelden und braucht dringend Hilfe beim Zugang.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script but language looks like 'de', not English",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "french",
+      "state": "Le client ne peut pas se connecter et demande de l'aide pour son compte.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script but language looks like 'fr', not English",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "spanish",
+      "state": "El cliente no puede iniciar sesión y necesita ayuda con su cuenta.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script but language looks like 'es', not English",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "portuguese",
+      "state": "O cliente não consegue entrar na conta e precisa de ajuda com a fatura.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script but language looks like 'pt', not English",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "italian",
+      "state": "Il cliente non riesce ad accedere e ha bisogno di aiuto con la fattura.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script but language looks like 'it', not English",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "turkish",
+      "state": "Müşteri hesabına giriş yapamıyor ve fatura için yardım istiyor.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script, language not identified but 11% non-English letters; not safe for the English checkpoint",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "vietnamese",
+      "state": "Khách hàng không thể đăng nhập và cần hỗ trợ về hóa đơn.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script, language not identified but 14% non-English letters; not safe for the English checkpoint",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "romanian_shared_words",
+      "state": "Clientul nu se poate conecta și are nevoie de ajutor pentru factură.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script but language looks like 'ro', not English",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "portuguese_short_undecided",
+      "state": "Quero cancelar",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "Latin script, language not identified and no non-English letters; using default (english)",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "portuguese_short_diacritics",
+      "state": "Não consigo entrar",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "Latin script, language not identified but 6% non-English letters; not safe for the English checkpoint",
+        "script": "latin",
+        "is_english": false
+      }
+    },
+    {
+      "id": "empty_string",
+      "state": "",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "no letters detected in state; using default (english)",
+        "script": "unknown",
+        "is_english": true
+      }
+    },
+    {
+      "id": "empty_object",
+      "state": {},
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "no letters detected in state; using default (english)",
+        "script": "unknown",
+        "is_english": true
+      }
+    },
+    {
+      "id": "empty_list",
+      "state": [],
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "no letters detected in state; using default (english)",
+        "script": "unknown",
+        "is_english": true
+      }
+    },
+    {
+      "id": "null_state",
+      "state": null,
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "no letters detected in state; using default (english)",
+        "script": "unknown",
+        "is_english": true
+      }
+    },
+    {
+      "id": "whitespace",
+      "state": "   \n\t  ",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "no letters detected in state; using default (english)",
+        "script": "unknown",
+        "is_english": true
+      }
+    },
+    {
+      "id": "digits_only",
+      "state": "12345 67 890 42",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "no letters detected in state; using default (english)",
+        "script": "unknown",
+        "is_english": true
+      }
+    },
+    {
+      "id": "long_english",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. ",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "long_english_then_german",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window. \nDer Kunde kann sich nicht anmelden und braucht dringend Hilfe beim Zugang.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "long_hindi",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है। ",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (devanagari, 100% of letters); the English checkpoint cannot read it",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "long_code",
+      "state": "def handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\ndef handler(event):\n    payload = json.loads(event[\"body\"])\n    if payload.get(\"ok\") is False:\n        return {\"statusCode\": 500, \"body\": \"failed\"}\n    return {\"statusCode\": 200, \"body\": \"ok\"}\n\n",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "workflow_customer_service_no_optin",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {
+        "action": {
+          "type": "choice",
+          "criteria": [
+            "refund",
+            "reply",
+            "escalate"
+          ]
+        },
+        "category": {
+          "type": "choice",
+          "criteria": [
+            "billing",
+            "access",
+            "other"
+          ]
+        },
+        "churn_risk": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "needs_human": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "urgency": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "workflow_security_no_optin",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {
+        "credential_compromise": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "disposition": {
+          "type": "choice",
+          "criteria": [
+            "close",
+            "investigate"
+          ]
+        },
+        "severity": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "true_positive": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "urgency": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "workflow_agent_trace_no_optin",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {
+        "action": {
+          "type": "choice",
+          "criteria": [
+            "ship",
+            "review"
+          ]
+        },
+        "needs_review": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "outcome": {
+          "type": "choice",
+          "criteria": [
+            "success",
+            "failure"
+          ]
+        },
+        "risk": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "urgency": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "workflow_invoice_no_optin",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {
+        "discrepancy_severity": {
+          "type": "score",
+          "criteria": [
+            "none",
+            "minor",
+            "major"
+          ]
+        },
+        "disposition": {
+          "type": "choice",
+          "criteria": [
+            "approve",
+            "hold"
+          ]
+        },
+        "duplicate": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "matches_order": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "urgency": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "workflow_customer_service_partial",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {
+        "urgency": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "high"
+          ]
+        }
+      },
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "workflow_customer_service_extra_key",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {
+        "action": {
+          "type": "choice",
+          "criteria": [
+            "refund",
+            "reply",
+            "escalate"
+          ]
+        },
+        "category": {
+          "type": "choice",
+          "criteria": [
+            "billing",
+            "access",
+            "other"
+          ]
+        },
+        "churn_risk": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "needs_human": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "urgency": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "note": {
+          "type": "noul"
+        }
+      },
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "workflow_customer_service_optin",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {
+        "action": {
+          "type": "choice",
+          "criteria": [
+            "refund",
+            "reply",
+            "escalate"
+          ]
+        },
+        "category": {
+          "type": "choice",
+          "criteria": [
+            "billing",
+            "access",
+            "other"
+          ]
+        },
+        "churn_risk": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "needs_human": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "urgency": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": true
+      },
+      "expected": {
+        "model": "typed-decisions",
+        "reason": "question ids match the 'customer_service' typed-decisions workflow",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "workflow_security_optin",
+      "state": "Этот запрос написан на русском языке, и его нужно обработать быстро.",
+      "questions": {
+        "credential_compromise": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "disposition": {
+          "type": "choice",
+          "criteria": [
+            "close",
+            "investigate"
+          ]
+        },
+        "severity": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "true_positive": {
+          "type": "choice",
+          "criteria": [
+            "yes",
+            "no"
+          ]
+        },
+        "urgency": {
+          "type": "score",
+          "criteria": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": true
+      },
+      "expected": {
+        "model": "typed-decisions",
+        "reason": "question ids match the 'security_incidents' typed-decisions workflow",
+        "script": "cyrillic",
+        "is_english": false
+      }
+    },
+    {
+      "id": "workflow_optin_no_match",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": true
+      },
+      "expected": {
+        "model": "english",
+        "reason": "English Latin text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "task_typed_decisions_underscore",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": "typed_decisions",
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "typed-decisions",
+        "reason": "explicit task='typed_decisions'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "task_typed_decisions_hyphen",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": "typed-decisions",
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "typed-decisions",
+        "reason": "explicit task='typed-decisions'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "task_typed_alias",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": "typed",
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "typed-decisions",
+        "reason": "explicit task='typed'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "task_multilingual",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": "multilingual",
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "explicit task='multilingual'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "task_english",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": "en",
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "explicit task='en'",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "model_en_alias",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": "en",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "explicit model='en'",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "model_laya_alias",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": "laya",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "explicit model='laya'",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "model_ml_alias",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": "ml",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "explicit model='ml'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "model_multi_alias",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": "multi",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "explicit model='multi'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "model_typed_alias",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": "typed",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "typed-decisions",
+        "reason": "explicit model='typed'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "model_typed_decisions_underscore",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": "typed_decisions",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "typed-decisions",
+        "reason": "explicit model='typed_decisions'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "model_full_name",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": "multilingual",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "explicit model='multilingual'",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "model_uppercase",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": "ENGLISH",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "explicit model='ENGLISH'",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "model_whitespace",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": "  english  ",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "explicit model='  english  '",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "lang_english_region",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": "en-US",
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "explicit lang='en-US'",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "lang_english_posix",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": "en_US.UTF-8",
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "explicit lang='en_US.UTF-8'",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "lang_german",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": "de-DE",
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "explicit lang='de-DE'",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "lang_blank",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": "   ",
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (devanagari, 100% of letters); the English checkpoint cannot read it",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "lang_agnostic",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": "und",
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (devanagari, 100% of letters); the English checkpoint cannot read it",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "lang_guess_german",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": "de",
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "lang_guess: the caller identified this as non-English text",
+        "script": "latin",
+        "is_english": true
+      }
+    },
+    {
+      "id": "lang_guess_english",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": "en-GB",
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "english",
+        "reason": "lang_guess: the caller identified this as English text",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "lang_guess_unusable",
+      "state": "यह अनुरोध हिंदी में लिखा गया है और इसे जल्दी पूरा करना है।",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": null,
+        "lang": null,
+        "lang_guess": "zxx",
+        "auto_task_detection": false
+      },
+      "expected": {
+        "model": "multilingual",
+        "reason": "non-Latin script (devanagari, 100% of letters); the English checkpoint cannot read it",
+        "script": "devanagari",
+        "is_english": false
+      }
+    },
+    {
+      "id": "model_unknown",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": "gpt-5",
+        "task": null,
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected_error": "unknown model 'gpt-5'; choose one of ['english', 'multilingual', 'typed-decisions'] (or an alias: ['decisions', 'default', 'en', 'laya', 'laya-multilingual', 'laya-typed-decisions', 'ml', 'multi', 'typed', 'typed_decisions'])"
+    },
+    {
+      "id": "task_unknown",
+      "state": "Please review the attached report and summarise the findings for the team. The customer says the export finished but the totals look wrong. We should check the billing job before the next release window.",
+      "questions": {},
+      "options": {
+        "model": null,
+        "task": "sentiment",
+        "lang": null,
+        "lang_guess": null,
+        "auto_task_detection": false
+      },
+      "expected_error": "unknown model 'sentiment'; choose one of ['english', 'multilingual', 'typed-decisions'] (or an alias: ['decisions', 'default', 'en', 'laya', 'laya-multilingual', 'laya-typed-decisions', 'ml', 'multi', 'typed', 'typed_decisions'])"
+    }
+  ]
+}

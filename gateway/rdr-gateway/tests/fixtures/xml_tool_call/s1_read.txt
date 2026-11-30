@@ -1,0 +1,3 @@
+<tool_call>
+{"name": "read", "arguments": {"filePath": "/home/john/git/laya-toolkit/README.md"}}
+</tool_call>

@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Mistral [TOOL_CALLS] prefix followed by a JSON array",
+  "calls": [
+    {"name": "read", "arguments": {"filePath": "src/routing/stream.rs"}}
+  ]
+}

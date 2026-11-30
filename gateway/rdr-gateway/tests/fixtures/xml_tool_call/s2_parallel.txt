@@ -1,0 +1,7 @@
+I'll read both files in parallel.
+<tool_call>
+{"name": "read", "arguments": {"filePath": "src/main.rs"}}
+</tool_call>
+<tool_call>
+{"name": "read", "arguments": {"filePath": "Cargo.toml"}}
+</tool_call>

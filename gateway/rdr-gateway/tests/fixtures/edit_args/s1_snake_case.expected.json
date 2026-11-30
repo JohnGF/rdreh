@@ -1,0 +1,20 @@
+{
+  "scenario": "S1",
+  "note": "edit arguments emitted with snake_case spellings (file_path/old_str/new_str) must be rewritten to the client schema keys path/oldString/newString",
+  "declared": [
+    "edit",
+    "read",
+    "write",
+    "bash"
+  ],
+  "calls": [
+    {
+      "name": "edit",
+      "arguments": {
+        "path": "firmware/main/adc.c",
+        "oldString": "for (int i = 0; i <= N; i++) {",
+        "newString": "for (int i = 0; i < N; i++) {"
+      }
+    }
+  ]
+}

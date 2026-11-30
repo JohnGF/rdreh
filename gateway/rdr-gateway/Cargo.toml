@@ -1,0 +1,29 @@
+[package]
+name = "rdr-gateway"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "rdr_gateway"
+path = "src/lib.rs"
+
+[dependencies]
+rdr-mcp = { path = "../../engine/rdr-mcp" }
+rdr-routing = { path = "../../engine/rdr-routing" }
+rdr-types = { path = "../../engine/rdr-types" }
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1.43", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+futures-util = "0.3"
+tracing = "0.1"
+tokenizers = { version = "0.21", default-features = false, features = ["onig"] }
+ndarray = "0.16"
+ort = { version = "2.0.0-rc.13", default-features = false, features = ["load-dynamic", "download-binaries", "tls-rustls", "ndarray", "cuda"] }
+regex = "1.10"
+ring = "0.17"
+toml = "0.8"
+
+[features]
+bench-upstream = []

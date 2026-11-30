@@ -1,0 +1,3 @@
+<tool_call>
+{"name": "edit", "arguments": {"file_path": "firmware/main/adc.c", "old_str": "for (int i = 0; i <= N; i++) {", "new_str": "for (int i = 0; i < N; i++) {"}}
+</tool_call>

@@ -1,0 +1,7 @@
+{
+  "scenario": "S1",
+  "note": "Bare JSON using 'parameters' instead of 'arguments' (Llama 3.x style)",
+  "calls": [
+    {"name": "bash", "arguments": {"command": "git status --short", "description": "Show working tree status"}}
+  ]
+}

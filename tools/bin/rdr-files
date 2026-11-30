@@ -1,0 +1,686 @@
+#!/usr/bin/env python3
+"""
+rdr-files: Laya System 1 file triage for any repository.
+
+Classifies the files in a repo against the local Laya decision daemon and
+recommends which ones to keep in an LLM pair-programming context (aider,
+Cline, etc.) versus which to ignore (weights, data buffers, logs, configs).
+
+Talks to the warm `laya.serve` daemon over HTTP (the same endpoint the Laya
+Agent Gateway uses). Stdlib only -- no third-party dependencies.
+
+Daemon contract:
+    POST http://127.0.0.1:8791/v1/systemone
+    {"state": <str|dict|list>, "questions": {...}}
+    -> {"answers": {...}, "routing": {...}, "usage": {...}, "model": ...}
+
+`noul` answers expose P(yes) under the "noul" key (NOT "probability").
+
+Usage:
+    rdr-files                      # triage the current repo
+    rdr-files --repo ~/git/foo     # triage another repo
+    rdr-files --max-files 300 --threshold 0.6
+    rdr-files --json               # ignore list as JSON (table -> stderr)
+    rdr-files --aiderignore .aiderignore   # write ignore list to a file
+
+Env overrides:
+    LAYA_SERVER_URL   (default http://127.0.0.1:8791/v1/systemone)
+    LAYA_HEALTH_URL   (default http://127.0.0.1:8791/health)
+    LAYA_TIMEOUT      (default 10.0 seconds per request)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+SERVER_URL = os.environ.get("LAYA_SERVER_URL", "http://127.0.0.1:8791/v1/systemone")
+HEALTH_URL = os.environ.get("LAYA_HEALTH_URL", "http://127.0.0.1:8791/health")
+REQUEST_TIMEOUT = float(os.environ.get("LAYA_TIMEOUT", "10.0"))
+
+# Binary / data artefacts that should never be read as text or classified.
+SKIP_EXTENSIONS = {
+    ".pth", ".pt", ".ckpt", ".onnx", ".h5", ".hdf5", ".pb", ".tflite", ".safetensors",
+    ".npy", ".npz", ".mat", ".pkl", ".pickle", ".joblib",
+    ".fdt", ".set", ".eeg", ".vmrk", ".edf", ".bdf", ".gdf", ".cnt", ".avg",
+    ".gz", ".zip", ".tar", ".bz2", ".xz", ".7z", ".rar",
+    ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tiff", ".svg", ".ico",
+    ".mp3", ".wav", ".ogg", ".flac", ".m4a", ".mp4", ".avi", ".mov", ".mkv", ".webm",
+    ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
+    ".pyc", ".pyo", ".so", ".dll", ".dylib", ".o", ".a", ".bin", ".exe",
+    ".sqlite", ".sqlite3", ".db", ".lock",
+}
+
+# Data/config/log files never enter LLM context -> route without inference.
+DATA_EXTENSIONS = {
+    ".json", ".csv", ".tsv", ".log", ".txt", ".yaml", ".yml",
+    ".toml", ".ini", ".cfg", ".xml",
+}
+
+# Exact filenames that are always generated artefacts / noisy logs.
+SKIP_FILENAMES = {
+    ".aider.chat.history.md", ".aider.input.history", ".aider.tags.cache.v3",
+    "package-lock.json", "uv.lock", "poetry.lock", "Pipfile.lock", "pnpm-lock.yaml",
+    "yarn.lock", "Cargo.lock",
+}
+
+SKIP_DIRS = {
+    ".git", ".hg", ".svn", ".venv", "venv", "env", "node_modules",
+    "__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache",
+    "build", "dist", ".idea", ".vscode", "target",
+}
+
+# Directory prefixes that are third-party reference or generated output:
+# never worth reading for an analysis/code task.
+NOISE_PREFIXES = (
+    "docs/vendor-manuals/",
+    "results/",
+    "assets/",
+    "models/",
+    "games/",
+)
+
+BCI_QUESTIONS = {
+    "file_role": {
+        "type": "choice",
+        "instructions": "Identify the primary function of this file in the software project.",
+        "criteria": {
+            "source_code": "Application/library source implementing logic, algorithms, models, or APIs",
+            "tests": "Unit, integration, or evaluation tests and test fixtures",
+            "docs": "Documentation, guides, READMEs, design notes",
+            "config_build": "Environment configs, CI/CD, packaging, dependencies, build scripts",
+            "data_or_log": "Raw binaries, datasets, weights, generated run logs",
+        },
+    },
+    "keep_in_context": {
+        "type": "noul",
+        "instructions": (
+            "Should this file be added to the LLM pair-programming context? "
+            "(True for source, tests, and key docs; False for data buffers, weights, logs, "
+            "lockfiles, and generated artefacts)"
+        ),
+    },
+}
+
+# Task-aware ranking questions. `state` carries both the task and the file, so
+# Laya can score how much this file matters for THIS task.
+TASK_QUESTIONS = {
+    "relevance": {
+        "type": "score",
+        "instructions": "How relevant is this file to performing the given task?",
+        "criteria": ["irrelevant", "tangential", "useful", "essential"],
+    },
+    "file_role": BCI_QUESTIONS["file_role"],
+}
+
+
+def git_repo_info(repo_path: Path) -> dict:
+    """Best-effort repo metadata: branch, HEAD, remote, top-level layout."""
+    def _git(*args: str) -> str:
+        try:
+            out = subprocess.run(["git", "-C", str(repo_path), *args],
+                                 capture_output=True, text=True, timeout=10)
+            return out.stdout.strip() if out.returncode == 0 else ""
+        except Exception:
+            return ""
+
+    return {
+        "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
+        "head": _git("log", "-1", "--pretty=%h %s"),
+        "remote": _git("remote", "get-url", "origin"),
+        "is_repo": bool(_git("rev-parse", "--is-inside-work-tree")),
+    }
+
+
+def top_level_layout(repo_path: Path, limit: int = 25) -> list[tuple[str, int]]:
+    """Directory -> file count (recursive), for the orientation section."""
+    counts: dict[str, int] = {}
+    for p in repo_path.rglob("*"):
+        if not p.is_file():
+            continue
+        parts = p.relative_to(repo_path).parts
+        if any(part.startswith(".") or part in SKIP_DIRS for part in parts[:-1]):
+            continue
+        top = parts[0] if len(parts) > 1 else "(root files)"
+        counts[top] = counts.get(top, 0) + 1
+    return sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:limit]
+
+
+def bids_inventory(repo_path: Path) -> list[tuple[str, int, int]]:
+    """Find real BIDS datasets and count subjects/sessions, so an agent can
+    reason about statistical power. A real dataset dir has a
+    `dataset_description.json` or per-subject modality dirs. Returns
+    [(dataset_path, n_subjects, n_sessions)]."""
+    out: list[tuple[str, int, int]] = []
+    seen: set[Path] = set()
+    for sub in sorted(repo_path.rglob("sub-*")):
+        if not sub.is_dir() or sub.parent in seen:
+            continue
+        ds = sub.parent
+        try:
+            rel = str(ds.relative_to(repo_path))
+        except ValueError:
+            rel = str(ds)
+        if rel.startswith(NOISE_PREFIXES):
+            continue
+        has_desc = (ds / "dataset_description.json").exists()
+        has_modality = any(
+            (s / d).is_dir()
+            for s in ds.iterdir() if s.is_dir() and s.name.startswith("sub-")
+            for d in ("eeg", "ieeg", "meg")
+        )
+        if not (has_desc or has_modality):
+            continue
+        subs = [d for d in ds.iterdir() if d.is_dir() and d.name.startswith("sub-")]
+        if not subs:
+            continue
+        seen.add(ds)
+        n_ses = 0
+        for s in subs:
+            ses = [d for d in s.iterdir() if d.is_dir() and d.name.startswith("ses-")]
+            n_ses += len(ses) if ses else 1  # un-sessioned subject counts as 1
+        out.append((rel, len(subs), n_ses))
+    return sorted(out, key=lambda t: t[0])
+
+
+
+def check_health(timeout: float = 1.5) -> dict | None:
+    try:
+        with urllib.request.urlopen(HEALTH_URL, timeout=timeout) as resp:
+            if resp.status == 200:
+                return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    return None
+
+
+def query_laya(state, questions: dict, timeout: float = REQUEST_TIMEOUT) -> dict | None:
+    payload = {"state": state, "questions": questions}
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        SERVER_URL, data=data, headers={"Content-Type": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status == 200:
+                return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    return None
+
+
+def git_commit_churn(repo_path: Path, rel_path: str) -> int:
+    """Count commits touching a file. Returns 0 on any failure."""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo_path), "rev-list", "--count", "HEAD", "--", rel_path],
+            capture_output=True, text=True, timeout=10,
+        )
+        if out.returncode == 0 and out.stdout.strip():
+            return int(out.stdout.strip())
+    except Exception:
+        pass
+    return 0
+
+
+def extract_file_context(repo_path: Path, file_path: Path) -> dict:
+    rel_path = file_path.relative_to(repo_path)
+
+    head_lines = []
+    try:
+        with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+            for _ in range(50):
+                line = f.readline()
+                if not line:
+                    break
+                head_lines.append(line)
+        content = "".join(head_lines)
+    except Exception:
+        content = "<binary_or_empty>"
+
+    return {
+        "file_name": file_path.name,
+        "path": str(rel_path),
+        "extension": file_path.suffix.lower(),
+        "commit_churn": git_commit_churn(repo_path, str(rel_path)),
+        "preview": content,
+    }
+
+
+def iter_candidate_files(repo_path: Path, max_files: int, skip_noise: bool = True):
+    """Yield candidate files. When skip_noise, third-party/generated dirs are dropped
+    and files are interleaved round-robin across top-level dirs so a per-dir
+    alphabetical blowup (e.g. 1000 vendor docs) can't starve the source tree."""
+    buckets: dict[str, list[Path]] = {}
+    for p in sorted(repo_path.rglob("*")):
+        if not p.is_file():
+            continue
+        parts = p.relative_to(repo_path).parts
+        if any(part.startswith(".") or part in SKIP_DIRS for part in parts[:-1]):
+            continue
+        if any(part in SKIP_DIRS for part in parts):
+            continue
+        if p.name in SKIP_FILENAMES:
+            continue
+        if p.suffix.lower() in SKIP_EXTENSIONS:
+            continue
+        rel = str(p.relative_to(repo_path))
+        if skip_noise and rel.startswith(NOISE_PREFIXES):
+            continue
+        top = parts[0] if len(parts) > 1 else "(root)"
+        buckets.setdefault(top, []).append(p)
+
+    # Round-robin across top-level buckets, then any (root) files last.
+    order = [k for k in buckets if k != "(root)"] + (["(root)"] if "(root)" in buckets else [])
+    emitted = 0
+    idx = 0
+    while emitted < max_files:
+        progressed = False
+        for key in order:
+            bucket = buckets[key]
+            if idx < len(bucket):
+                progressed = True
+                yield bucket[idx]
+                emitted += 1
+                if emitted >= max_files:
+                    return
+        if not progressed:
+            return
+        idx += 1
+
+
+def run_triage(repo_dir: str, max_files: int, threshold: float, as_json: bool):
+    repo_path = Path(repo_dir).expanduser().resolve()
+    if not repo_path.is_dir():
+        print(f"error: not a directory: {repo_path}", file=sys.stderr)
+        sys.exit(2)
+
+    health = check_health()
+    if not health:
+        print(
+            f"error: Laya daemon unreachable at {HEALTH_URL}\n"
+            "       start it with: systemctl --user start laya  (or: python -m laya.serve)",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    results: list[tuple[str, str, float, bool]] = []
+    to_ignore: list[str] = []
+    n_fallback = 0
+
+    for file_path in iter_candidate_files(repo_path, max_files):
+        state = extract_file_context(repo_path, file_path)
+
+        if state["extension"] in DATA_EXTENSIONS:
+            role, p_keep = "data_or_log", 0.0
+        else:
+            res = query_laya(state, BCI_QUESTIONS)
+            if not res:
+                n_fallback += 1
+                role, p_keep = "unknown", 1.0  # fail-safe: keep on daemon error
+            else:
+                answers = res.get("answers", {})
+                role = answers.get("file_role", {}).get("choice", "unknown")
+                ka = answers.get("keep_in_context", {})
+                p_keep = ka.get("noul", ka.get("answer_confidence", 1.0))
+
+        keep = p_keep >= threshold
+        results.append((state["path"], role, p_keep, keep))
+        if not keep:
+            to_ignore.append(state["path"])
+
+    if as_json:
+        print(json.dumps({"ignore": to_ignore, "count": len(results),
+                          "fallbacks": n_fallback}, indent=2))
+        return to_ignore
+
+    width = max((len(r[0]) for r in results), default=4)
+    width = min(width, 60)
+    print(f"\n  Laya file triage  ({repo_path})")
+    print(f"  device={health.get('device')}  threshold={threshold:.2f}  "
+          f"loaded={','.join(health.get('loaded', []))}\n")
+    print(f"  {'File':<{width}}  {'Role':<14}  {'P(keep)':>7}  Action")
+    print(f"  {'-' * width}  {'-' * 14}  {'-' * 7}  ------")
+    for path, role, p_keep, keep in results:
+        shown = path if len(path) <= width else "..." + path[-(width - 3):]
+        action = "keep" if keep else "IGNORE"
+        print(f"  {shown:<{width}}  {role:<14}  {p_keep:>6.1%}  {action}")
+    print(f"\n  {len(results)} files scanned, {len(to_ignore)} ignore candidates"
+          + (f", {n_fallback} daemon fallbacks" if n_fallback else ""))
+    return to_ignore
+
+
+def run_brief(repo_dir: str, task: str, max_files: int, top_n: int, out_path: str):
+    """Produce an AI-onboarding brief tailored to `task`, written as markdown."""
+    repo_path = Path(repo_dir).expanduser().resolve()
+    if not repo_path.is_dir():
+        print(f"error: not a directory: {repo_path}", file=sys.stderr)
+        sys.exit(2)
+
+    health = check_health()
+    if not health:
+        print(
+            f"error: Laya daemon unreachable at {HEALTH_URL}\n"
+            "       start it with: systemctl --user start laya  (or: python -m laya.serve)",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    info = git_repo_info(repo_path)
+    layout = top_level_layout(repo_path)
+    datasets = bids_inventory(repo_path)
+
+    ranked: list[tuple[str, str, float]] = []  # (path, role, relevance_score 0..3)
+    n_fallback = 0
+
+    for file_path in iter_candidate_files(repo_path, max_files):
+        state = extract_file_context(repo_path, file_path)
+        if state["extension"] in DATA_EXTENSIONS and state["extension"] not in (".md",):
+            continue  # data/config: not worth reading for a code/analysis task
+        payload = {"task": task, **state}
+        res = query_laya(payload, TASK_QUESTIONS)
+        if not res:
+            n_fallback += 1
+            continue
+        answers = res.get("answers", {})
+        role = answers.get("file_role", {}).get("choice", "unknown")
+        score = float(answers.get("relevance", {}).get("score", 0.0))
+        ranked.append((state["path"], role, score))
+
+    ranked.sort(key=lambda r: r[2], reverse=True)
+    selected = ranked[:top_n]
+
+    lines: list[str] = []
+    a = lines.append
+    a(f"# AI Onboarding Brief — {repo_path.name}")
+    a("")
+    a(f"> Generated by `rdr-files --brief` (Laya System 1) on {__import__('datetime').datetime.now():%Y-%m-%d %H:%M}.")
+    a(f"> Task: **{task}**")
+    a("")
+    a("## 1. Repository facts")
+    a("")
+    if info["is_repo"]:
+        a(f"- Branch: `{info['branch']}`")
+        a(f"- HEAD: `{info['head']}`")
+        if info["remote"]:
+            a(f"- Remote: `{info['remote']}`")
+    else:
+        a("- Not a git repository.")
+    a("")
+    a("## 2. Layout (dir → file count)")
+    a("")
+    for name, count in layout:
+        a(f"- `{name}` — {count} files")
+    a("")
+    if datasets:
+        a("### Datasets (BIDS inventory)")
+        a("")
+        a("| dataset | subjects | sessions |")
+        a("|---|---:|---:|")
+        for ds, nsub, nses in datasets:
+            a(f"| `{ds}` | {nsub} | {nses} |")
+        total_sub = sum(t[1] for t in datasets)
+        max_sub = max(t[1] for t in datasets)
+        if max_sub <= 2:
+            a("")
+            a(f"> ⚠️ **Statistical power warning:** largest dataset has {max_sub} subjects "
+              f"(across all real BIDS datasets: {total_sub}). Any population-level claim "
+              f"about passive-listening effects on decoding is under-powered; report at the "
+              f"single-subject level and treat group inference as exploratory.")
+        a("")
+    a(f"## 3. Read these first ({len(selected)} files, ranked by relevance to the task)")
+    a("")
+    a("Each line is `relevance | role | path`. Read top-down.")
+    a("")
+    a("| relevance | role | path |")
+    a("|---:|---|---|")
+    for path, role, score in selected:
+        a(f"| {score:.2f} | {role} | `{path}` |")
+    a("")
+    a("## 4. Suggested reading order")
+    a("")
+    for i, (path, role, score) in enumerate(selected[: min(15, len(selected))], 1):
+        a(f"{i}. `{path}` — {role} (relevance {score:.2f})")
+    a("")
+    a("## 5. Your task")
+    a("")
+    a(task)
+    a("")
+    a("Work from the files in section 3. State assumptions before acting; flag anything")
+    a("in the code that contradicts the task premise.")
+    if n_fallback:
+        a("")
+        a(f"_Note: {n_fallback} files skipped due to daemon errors._")
+    a("")
+    a("---")
+    a("")
+    a("## How to use this brief (pick your tool — nothing here is tool-specific)")
+    a("")
+    a("- **opencode / any agent that reads AGENTS.md**: add a line to `AGENTS.md` such as")
+    a(f"  `See {out_path} for repo orientation and the current task.` — it will be loaded automatically.")
+    a("- **aider**: `/read AI_TRIAGE.md` inside the session, then `/add <files from section 3>`.")
+    a("  Do NOT `--read` the data/vendor tree; `.aiderignore` (if present) already excludes it.")
+    a("- **agy / antigravity / codex / claude-code**: paste section 3 + section 5 as the opening prompt,")
+    a("  or point the tool at this file as context.")
+    a("- The ranked table is the signal — **order matters, absolute scores are uncalibrated**.")
+    a("")
+
+    text = "\n".join(lines)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(text)
+    print(f"  wrote brief ({len(selected)} files, {len(ranked)} scored) -> {out_path}")
+    return text
+
+
+def extract_interface_signatures(file_path: Path) -> tuple[str, str]:
+    """Extract public classes, functions, types, and interfaces from a source file without implementation bodies."""
+    suffix = file_path.suffix.lower()
+    try:
+        content = file_path.read_text(encoding="utf-8", errors="replace")
+    except Exception as e:
+        return suffix.lstrip("."), f"# Could not read {file_path.name}: {e}"
+
+    lines = content.splitlines()
+    first_line = lines[0] if lines else ""
+    is_python = (suffix == ".py") or (first_line.startswith("#!") and "python" in first_line)
+    if is_python:
+        import ast
+        try:
+            tree = ast.parse(content, filename=str(file_path))
+            out_lines = []
+            doc = ast.get_docstring(tree)
+            if doc:
+                first_line = doc.strip().splitlines()[0]
+                out_lines.append(f'"""{first_line}"""')
+            for node in tree.body:
+                if isinstance(node, ast.ClassDef):
+                    bases = [ast.unparse(b) for b in node.bases]
+                    base_str = f"({', '.join(bases)})" if bases else ""
+                    out_lines.append(f"class {node.name}{base_str}:")
+                    class_doc = ast.get_docstring(node)
+                    if class_doc:
+                        out_lines.append(f'    """{class_doc.strip().splitlines()[0]}"""')
+                    has_methods = False
+                    for item in node.body:
+                        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                            has_methods = True
+                            prefix = "async def " if isinstance(item, ast.AsyncFunctionDef) else "def "
+                            args = ast.unparse(item.args)
+                            ret = f" -> {ast.unparse(item.returns)}" if item.returns else ""
+                            out_lines.append(f"    {prefix}{item.name}({args}){ret}: ...")
+                    if not has_methods:
+                        out_lines.append("    ...")
+                elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    prefix = "async def " if isinstance(node, ast.AsyncFunctionDef) else "def "
+                    args = ast.unparse(node.args)
+                    ret = f" -> {ast.unparse(node.returns)}" if node.returns else ""
+                    out_lines.append(f"{prefix}{node.name}({args}){ret}: ...")
+            if out_lines:
+                return "python", "\n".join(out_lines)
+        except Exception:
+            pass
+
+    import re
+    extracted = []
+    lang = "text"
+    if suffix in (".ts", ".tsx", ".js", ".jsx"):
+        lang = "typescript"
+        pattern = re.compile(r"^\s*(export\s+(?:default\s+)?(?:interface|type|class|function|enum|const|let)\s+[^;{=]+)", re.MULTILINE)
+        for match in pattern.finditer(content):
+            extracted.append(match.group(1).strip())
+    elif suffix == ".rs":
+        lang = "rust"
+        pattern = re.compile(r"^\s*(pub(?:\([^)]+\))?\s+(?:fn|struct|enum|trait|type|const)\s+[^;{]+)", re.MULTILINE)
+        for match in pattern.finditer(content):
+            extracted.append(match.group(1).strip())
+    elif suffix == ".go":
+        lang = "go"
+        pattern = re.compile(r"^\s*(type\s+\w+\s+(?:struct|interface)|func\s+(?:\([^)]+\)\s+)?\w+\s*\([^)]*\)[^{]*)", re.MULTILINE)
+        for match in pattern.finditer(content):
+            extracted.append(match.group(1).strip())
+    elif suffix in (".h", ".hpp", ".c", ".cpp"):
+        lang = "cpp"
+        pattern = re.compile(r"^\s*((?:class|struct|enum)\s+\w+|[\w:*&<>\s]+\s+\w+\s*\([^)]*\)\s*(?:const)?\s*;)", re.MULTILINE)
+        for match in pattern.finditer(content):
+            extracted.append(match.group(1).strip())
+
+    if extracted:
+        return lang, "\n".join(extracted[:50])
+    return lang, f"# {file_path.name} ({len(lines)} lines - boundary file)"
+
+
+def run_worker_scope(files: list[str], task: str = "", as_json: bool = False, constraints: list[str] | None = None) -> str:
+    """Builds a strictly scoped context payload for a focused worker agent."""
+    file_info = []
+    signatures = []
+
+    for f_str in files:
+        p = Path(f_str).resolve()
+        if not p.exists():
+            continue
+        line_count = 0
+        try:
+            line_count = len(p.read_text(encoding="utf-8", errors="replace").splitlines())
+        except Exception:
+            pass
+        file_info.append({"path": str(p), "name": p.name, "lines": line_count})
+        lang, sigs = extract_interface_signatures(p)
+        signatures.append({"file": p.name, "language": lang, "signatures": sigs})
+
+    default_constraints = [
+        "Modify only the designated target files.",
+        "Preserve existing public interface contracts unless explicitly directed.",
+        "Return concise summary, unified diff, or structured JSON payload only.",
+        "Do not dump intermediate scratchpads, compiler traces, or raw tool logs back to orchestrator."
+    ]
+    if constraints:
+        default_constraints.extend(constraints)
+
+    if as_json:
+        data = {
+            "task": task or "(Single focused task)",
+            "target_files": file_info,
+            "boundary_signatures": signatures,
+            "constraints": default_constraints
+        }
+        out = json.dumps(data, indent=2)
+        print(out)
+        return out
+
+    lines = []
+    lines.append("### Scoped Worker Context (Thin Orchestrator Pattern)")
+    lines.append("")
+    if task:
+        lines.append(f"**Task**: {task}")
+        lines.append("")
+    lines.append("**Target File(s)**:")
+    for f in file_info:
+        lines.append(f"- `{f['name']}` ({f['lines']} lines) -> `{f['path']}`")
+    lines.append("")
+    lines.append("**Boundary Interfaces & Signatures**:")
+    for s in signatures:
+        lines.append(f"```{s['language']}")
+        lines.append(f"# Extracted from {s['file']}")
+        lines.append(s["signatures"])
+        lines.append("```")
+        lines.append("")
+    lines.append("**Explicit Constraints**:")
+    for c in default_constraints:
+        lines.append(f"- {c}")
+    lines.append("")
+
+    out = "\n".join(lines)
+    print(out)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        prog="rdr-files",
+        description="Laya System 1 file triage: which files belong in the LLM pair-programming context.",
+    )
+    ap.add_argument("--repo", default=".", help="Repository root (default: cwd)")
+    ap.add_argument("--max-files", type=int, default=150, help="Max files to scan (default 150)")
+    ap.add_argument("--threshold", type=float, default=0.5,
+                    help="P(keep) below which a file is ignored (default 0.5)")
+    ap.add_argument("--json", action="store_true", help="Emit ignore list as JSON")
+    ap.add_argument("--aiderignore", metavar="PATH",
+                    help="Write ignore candidates to PATH (default .aiderignore) as a plain file")
+    ap.add_argument("--brief", metavar="TASK",
+                    help="Write an AI-onboarding markdown brief tailored to TASK")
+    ap.add_argument("--brief-out", default="AI_TRIAGE.md",
+                    help="Output path for --brief (default AI_TRIAGE.md)")
+    ap.add_argument("--top", type=int, default=60,
+                    help="Max files to include in the --brief ranking (default 60)")
+    ap.add_argument("--link", metavar="CONTEXT_FILE", nargs="?", const="AGENTS.md",
+                    help="Idempotently add a pointer to the brief into CONTEXT_FILE "
+                         "(default AGENTS.md), which every agent reads (opencode/aider/agy/codex/claude).")
+    ap.add_argument("--worker-scope", "--scope", nargs="+", metavar="FILE",
+                    help="Extract strictly scoped worker context (interfaces, signatures, constraints) for focused subagents")
+    ap.add_argument("--task", default="",
+                    help="Task description to attach to --worker-scope")
+    args = ap.parse_args()
+
+    if args.worker_scope:
+        run_worker_scope(args.worker_scope, task=args.task, as_json=args.json)
+        return
+
+    if args.brief:
+        run_brief(args.repo, args.brief, args.max_files, args.top, args.brief_out)
+        if args.link:
+            marker = f"See `{args.brief_out}`"
+            try:
+                existing = ""
+                if os.path.exists(args.link):
+                    with open(args.link, "r", encoding="utf-8") as f:
+                        existing = f.read()
+                if marker in existing:
+                    print(f"  {args.link} already links {args.brief_out} — no change")
+                else:
+                    with open(args.link, "a", encoding="utf-8") as f:
+                        f.write(f"\n_Repo orientation + current task: {marker} "
+                                f"(regenerate with `rdr-files --brief \"<task>\"`)._\n")
+                    print(f"  linked {args.brief_out} from {args.link}")
+            except Exception as e:
+                print(f"  warning: could not link into {args.link}: {e}", file=sys.stderr)
+        return
+
+    result = run_triage(args.repo, args.max_files, args.threshold, args.json)
+
+    if args.aiderignore is not None:
+        target = args.aiderignore or ".aiderignore"
+        with open(target, "w", encoding="utf-8") as f:
+            f.write("# Generated by rdr-files (Laya System 1 triage)\n")
+            for path in result:
+                f.write(path + "\n")
+        print(f"\n  wrote {len(result)} entries -> {target}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

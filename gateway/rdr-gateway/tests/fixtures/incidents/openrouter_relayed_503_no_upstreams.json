@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-03",
+  "kind": "backend_error",
+  "backend": "OpenRouter recursive/flint-v1.0:free",
+  "status": 503,
+  "expect": "transient",
+  "summary": "Relayed 503 with no auth wording; counts toward transient failures.",
+  "body": "{\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":\\\"no upstreams available\\\"}\",\"provider_name\":\"Recursive\",\"is_byok\":false}}}"
+}
