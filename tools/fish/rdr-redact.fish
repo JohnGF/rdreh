@@ -23,7 +23,7 @@ function rdr-redact --description 'Pause, resume or inspect Laya outbound secret
             echo "       laya-redact off --until-on    pause until 'laya-redact on'"
             echo "       laya-redact on                resume now"
             echo ""
-            echo "The pause is in memory: restarting laya-proxy always re-enables redaction."
+            echo "The pause is in memory: restarting rdreh-proxy always re-enables redaction."
             echo "Logs and the tier shadow log are scrubbed even while paused."
             return 1
     end

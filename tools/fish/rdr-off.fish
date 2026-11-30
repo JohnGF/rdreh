@@ -1,5 +1,5 @@
 # laya-off: restore direct provider access in this shell and session.
-function rdr-off --description "Stop routing shells through laya-proxy"
+function rdr-off --description "Stop routing shells through rdreh-proxy"
     set -e ANTHROPIC_BASE_URL
     set -e ANTHROPIC_API_KEY
     set -e ANTHROPIC_AUTH_TOKEN
