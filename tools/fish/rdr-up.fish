@@ -4,16 +4,16 @@ function rdr-up --description 'Start rdr gateway, mcp, and optionally decision s
         echo ""
         echo "Modes:"
         echo "  all           Start laya-proxy + laya-mcp (default)"
-        echo "  proxy         Start only laya-proxy on :4000"
-        echo "  mcp           Start only laya-mcp on :4100"
+        echo "  proxy         Start only rdr-proxy on :4000"
+        echo "  mcp           Start only rdreh-mcp on :4100"
         echo ""
         echo "Options:"
         echo "  -h, --help    Show this help message and exit"
         echo "  --serve       Also start laya-serve on :8791 (guard/predict)"
         echo ""
         echo "Description:"
-        echo "  Starts laya-proxy on http://127.0.0.1:4000 (rules mode, 0 VRAM)"
-        echo "  and/or laya-mcp on http://127.0.0.1:4100/mcp according to MODE."
+        echo "  Starts rdr-proxy on http://127.0.0.1:4000 (rules mode, 0 VRAM)"
+        echo "  and/or rdreh-mcp on http://127.0.0.1:4100/mcp according to MODE."
         echo "  The decision server laya-serve is started if --serve is given."
         return 0
     end
@@ -63,7 +63,7 @@ function rdr-up --description 'Start rdr gateway, mcp, and optionally decision s
         end
 
         if not systemctl --user is-active --quiet laya-proxy
-            echo "  [+] Starting laya-proxy on :4000..."
+            echo "  [+] Starting rdr-proxy on :4000..."
             systemctl --user start laya-proxy
         end
 
@@ -88,7 +88,7 @@ function rdr-up --description 'Start rdr gateway, mcp, and optionally decision s
 
     if test $start_mcp -eq 1
         if not systemctl --user is-active --quiet laya-mcp
-            echo "  [+] Starting laya-mcp on :4100..."
+            echo "  [+] Starting rdreh-mcp on :4100..."
             systemctl --user start laya-mcp
         end
         set ready 0
@@ -126,5 +126,5 @@ function rdr-up --description 'Start rdr gateway, mcp, and optionally decision s
         echo "  [ok] Decision server live on :8791"
     end
 
-    echo "Laya is ready."
+    echo "rdr is ready."
 end
