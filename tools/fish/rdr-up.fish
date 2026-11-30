@@ -1,6 +1,6 @@
-function rdr-up --description 'Start Laya gateway, mcp, and optionally decision server'
+function rdr-up --description 'Start rdr gateway, mcp, and optionally decision server'
     if contains -- -h $argv; or contains -- --help $argv; or contains -- help $argv
-        echo "Usage: laya-up [MODE] [--serve]"
+        echo "Usage: rdr-up [MODE] [--serve]"
         echo ""
         echo "Modes:"
         echo "  all           Start laya-proxy + laya-mcp (default)"
@@ -50,7 +50,7 @@ function rdr-up --description 'Start Laya gateway, mcp, and optionally decision 
     set -l ready 0
 
     if test $start_proxy -eq 1
-        echo "Starting Laya gateway (laya-proxy)..."
+        echo "Starting rdr gateway (laya-proxy)..."
 
         # laya-proxy's ExecCondition skips the unit while KeePassXC is locked,
         # so unlock it from this terminal (works over SSH) before starting.
