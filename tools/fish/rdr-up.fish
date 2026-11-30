@@ -10,6 +10,7 @@ function rdr-up --description 'Start rdr gateway, mcp, and optionally decision s
         echo "Options:"
         echo "  -h, --help    Show this help message and exit"
         echo "  --serve       Also start rdreh-serve on :8791 (guard/predict)"
+        echo "  --no-voice    Skip rdreh-voice on :8765 (started by default)"
         echo ""
         echo "Description:"
         echo "  Starts rdr-proxy on http://127.0.0.1:4000 (rules mode, 0 VRAM)"
@@ -34,6 +35,10 @@ function rdr-up --description 'Start rdr gateway, mcp, and optionally decision s
 
     set -l start_proxy 0
     set -l start_mcp 0
+    set -l start_voice 1
+    if contains -- --no-voice $argv
+        set start_voice 0
+    end
     switch $mode
         case all
             set start_proxy 1
@@ -104,6 +109,26 @@ function rdr-up --description 'Start rdr gateway, mcp, and optionally decision s
             return 1
         end
         echo "  [ok] MCP tools live on :4100/mcp"
+    end
+
+    if test $start_voice -eq 1
+        if not systemctl --user is-active --quiet rdreh-voice
+            echo "  [+] Starting rdreh-voice on :8765..."
+            systemctl --user start rdreh-voice
+        end
+        set ready 0
+        for i in (seq 1 20)
+            if curl -s --max-time 1 -o /dev/null http://127.0.0.1:8765/ 2>/dev/null
+                set ready 1
+                break
+            end
+            sleep 0.25
+        end
+        if test $ready -eq 0
+            echo "  [!] rdreh-voice did not come up on :8765" >&2
+        else
+            echo "  [ok] Voice live on :8765"
+        end
     end
 
     if test $start_serve -eq 1
